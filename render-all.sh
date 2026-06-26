@@ -6,6 +6,12 @@
 #   --scale 0.5   half resolution, fastest
 #   --fps 15      half framerate
 #   (use both for maximum speed)
+
+# Ensure Python313 (where kokoro-onnx lives) takes priority over miniconda
+export PATH="/c/Users/Harish-Ops/AppData/Local/Programs/Python/Python313:/c/Users/Harish-Ops/AppData/Local/Programs/Python/Python313/Scripts:$PATH"
+
+# These ad formats are pinned to hyperframes 0.6.27 (do not blanket-upgrade — see README).
+HF="npx hyperframes@0.6.27"
 DRAFT_FLAGS="--quality draft"
 
 FORMATS=(
@@ -59,12 +65,12 @@ for fmt in "${FORMATS[@]}"; do
     # generate TTS if missing
     if [ ! -f "$ad/assets/voiceover.mp3" ]; then
       echo "  → TTS..."
-      npx hyperframes tts "$ad/voiceover-script.txt" --output "$ad/assets/voiceover.mp3"
+      $HF tts "$ad/voiceover-script.txt" --output "$ad/assets/voiceover.mp3"
     fi
 
     # render
     echo "  → Rendering..."
-    npx hyperframes render "$ad" --output "$out" $DRAFT_FLAGS
+    $HF render "$ad" --output "$out" $DRAFT_FLAGS
     echo "  ✓ $out"
   done
 done
