@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "hyperframes dev",
-    "check": "hyperframes check",
+    "check": "hyperframes lint",
     "render": "hyperframes render",
-    "tts": "hyperframes tts voiceover-script.txt --out assets/voiceover.mp3"
+    "tts": "hyperframes tts voiceover-script.txt --output assets/voiceover.mp3"
   }
 }
