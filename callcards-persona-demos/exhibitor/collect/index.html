@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>CallCards Exhibitor — Part B: Collect</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#00a859; --green-d:#008f4c; --green-l:#bff3da; --navy:#0d1f35;
+  --ink:#0d1f35; --muted:#64748b; --line:#e6e9ee; --bar:#e8eef5;
+}
+body{width:1920px;height:1080px;overflow:hidden;
+  font-family:'Inter','Segoe UI',sans-serif;background:var(--green)}
+#co-stage{position:absolute;inset:0;width:1920px;height:1080px}
+#co-bg{position:absolute;inset:0;background:var(--green)}
+
+/* ---------- captions ---------- */
+.co-cap{position:absolute;top:78px;left:0;right:0;text-align:center;font-size:60px;font-weight:800;
+  letter-spacing:-1px;color:#fff;line-height:1.08;padding:0 160px}
+.co-cap .sit{color:var(--green-l)}
+.co-cap .sub{display:block;font-size:32px;font-weight:600;color:rgba(255,255,255,.85);
+  margin-top:14px;letter-spacing:0}
+
+/* ---------- intro icon preview ---------- */
+.co-iconrow{position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center;gap:48px}
+.co-prev{width:360px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);
+  border-radius:26px;padding:42px 30px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.co-prev .gl{width:96px;height:96px;border-radius:24px;background:#fff;display:flex;
+  align-items:center;justify-content:center}
+.co-prev .gl svg{width:54px;height:54px}
+.co-prev .sit{font-size:30px;font-weight:800;color:#fff}
+.co-prev .mth{font-size:26px;font-weight:600;color:rgba(255,255,255,.78)}
+
+/* ---------- generic device chrome ---------- */
+.co-phone{position:absolute;width:400px;height:740px;background:#0b1626;border-radius:50px;
+  box-shadow:0 44px 110px rgba(0,0,0,.30);border:13px solid #0b1626;overflow:hidden}
+.co-phone .scr{position:absolute;inset:0;background:#fff;border-radius:38px;overflow:hidden}
+.co-appbar{display:flex;align-items:center;gap:12px;padding:30px 30px 0}
+.co-dot{width:13px;height:13px;border-radius:50%;background:var(--green)}
+.co-appttl{font-size:26px;font-weight:800;color:var(--ink)}
+.co-appttl .pre{color:#94a3b8;font-weight:500}
+
+/* ---------- B1 scanner ---------- */
+#co-phone1{top:206px;left:760px}
+.co-view{position:absolute;left:42px;top:108px;width:302px;height:302px;border-radius:26px;
+  background:radial-gradient(circle at 50% 40%,#1c2c40,#0b1626);overflow:hidden}
+.co-target{position:absolute;left:50%;top:50%;margin:-78px 0 0 -78px;width:156px;height:156px;border-radius:16px;
+  background:
+   conic-gradient(#0d1f35 25%,#fff 0 50%,#0d1f35 0 75%,#fff 0) 0 0/40px 40px,
+   #fff;box-shadow:0 0 0 8px #fff}
+.co-brk{position:absolute;width:54px;height:54px;border:6px solid #fff;border-radius:6px;opacity:.85}
+.co-brk.tl{left:20px;top:20px;border-right:none;border-bottom:none}
+.co-brk.tr{right:20px;top:20px;border-left:none;border-bottom:none}
+.co-brk.bl{left:20px;bottom:20px;border-right:none;border-top:none}
+.co-brk.br{right:20px;bottom:20px;border-left:none;border-top:none}
+.co-scanline{position:absolute;left:24px;right:24px;height:5px;border-radius:3px;top:40px;
+  background:linear-gradient(90deg,transparent,var(--green-l),transparent)}
+.co-lock{position:absolute;left:42px;top:430px;width:302px;text-align:center;font-size:27px;
+  font-weight:800;color:var(--green-d)}
+.co-note{position:absolute;left:42px;top:486px;width:302px;height:96px;border:2px solid var(--line);
+  border-radius:16px;background:#f8faf9;padding:16px 18px}
+.co-note .nl{font-size:18px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#9aa4b2}
+.co-note .nv{font-size:25px;font-weight:700;color:var(--ink);margin-top:6px;white-space:nowrap;
+  overflow:hidden;clip-path:inset(0 100% 0 0)}
+.co-savedchip{position:absolute;left:42px;top:606px;width:302px;height:64px;border-radius:14px;
+  background:var(--green);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;
+  justify-content:center;gap:10px}
+.co-secs{position:absolute;left:50%;margin-left:-58px;top:130px;width:116px;height:50px;border-radius:999px;
+  background:var(--navy);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;
+  justify-content:center;z-index:6}
+
+/* ---------- B2 ---------- */
+#co-bqr{position:absolute;left:300px;top:344px;width:430px;height:430px;background:#fff;border-radius:30px;
+  box-shadow:0 36px 90px rgba(0,0,0,.24);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:26px;padding:40px}
+.co-qr{width:248px;height:248px;border-radius:18px;background:
+  conic-gradient(#0d1f35 25%,#fff 0 50%,#0d1f35 0 75%,#fff 0) 0 0/62px 62px,#fff;
+  box-shadow:inset 0 0 0 12px #fff,0 0 0 3px var(--line)}
+#co-bqr .lab{font-size:28px;font-weight:800;color:var(--muted)}
+#co-phone2{top:206px;left:1190px}
+.co-screen{position:absolute;inset:0;background:#fff}
+.co-recv{padding:84px 30px 0;display:flex;flex-direction:column;gap:22px}
+.co-rhd{font-size:30px;font-weight:800;color:var(--ink);text-align:center}
+.co-tile{border:2px solid var(--line);border-radius:18px;padding:22px;display:flex;align-items:center;gap:18px}
+.co-tile .ic{width:64px;height:64px;border-radius:14px;background:var(--bar);flex:none;display:flex;
+  align-items:center;justify-content:center;font-size:32px}
+.co-tile .tt{font-size:26px;font-weight:800;color:var(--ink)}
+.co-tile .ts{font-size:21px;font-weight:600;color:var(--green-d);margin-top:2px}
+#co-card2{transform-style:preserve-3d}
+.co-form2{padding:60px 30px 0;opacity:0}
+.co-fhd{font-size:28px;font-weight:800;color:var(--ink);margin-bottom:20px;text-align:center}
+.co-field{height:66px;border:2px solid var(--line);border-radius:14px;margin-bottom:16px;display:flex;
+  align-items:center;padding:0 20px;gap:12px}
+.co-field .lb{font-size:21px;color:#9aa4b2;font-weight:700}
+.co-field .vl{font-size:24px;color:var(--ink);font-weight:700;opacity:0}
+.co-share{position:absolute;left:30px;right:30px;bottom:40px;height:120px;border-radius:18px;
+  background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;opacity:0}
+.co-share .nx{font-size:21px;font-weight:700;color:rgba(255,255,255,.82)}
+.co-share .bt{font-size:30px;font-weight:800}
+.co-ripple{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;
+  border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
+
+/* threads */
+#co-thread{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+
+/* ---------- B3 laptop ---------- */
+#co-laptop{position:absolute;left:486px;top:262px;width:948px;height:600px}
+.co-lid{position:absolute;left:60px;top:0;width:828px;height:524px;background:#0b1626;border-radius:22px 22px 0 0;
+  padding:16px;box-shadow:0 40px 100px rgba(0,0,0,.28)}
+.co-lscr{position:absolute;inset:16px;background:#fff;border-radius:10px;overflow:hidden;padding:40px 54px}
+.co-base{position:absolute;left:0;bottom:0;width:948px;height:30px;background:#c2cad6;
+  border-radius:0 0 16px 16px;box-shadow:inset 0 6px 12px rgba(0,0,0,.12)}
+.co-base::after{content:"";position:absolute;left:50%;top:0;width:150px;height:12px;margin-left:-75px;
+  background:#aeb7c4;border-radius:0 0 10px 10px}
+.co-lhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.co-ltitle{font-size:32px;font-weight:800;color:var(--ink)}
+.co-wifiwrap{position:relative;width:300px;height:50px;flex:none}
+.co-wifi{position:absolute;right:0;top:0;display:flex;align-items:center;gap:10px;font-size:23px;
+  font-weight:800;padding:10px 20px;border-radius:999px;white-space:nowrap}
+.co-wifi.on{background:#e6f7ef;color:var(--green-d)}
+.co-wifi.off{background:#fde8e8;color:#c0392b}
+.co-lfield{height:70px;border:2px solid var(--line);border-radius:14px;margin-bottom:18px;display:flex;
+  align-items:center;padding:0 22px;gap:14px}
+.co-lfield .lb{font-size:23px;color:#9aa4b2;font-weight:700}
+.co-lfield .vl{font-size:26px;color:var(--ink);font-weight:700;opacity:0}
+.co-obadge{position:absolute;left:50%;margin-left:-150px;bottom:40px;width:300px;text-align:center;
+  font-size:26px;font-weight:800;padding:14px 0;border-radius:999px;
+  box-shadow:0 14px 34px rgba(0,0,0,.16);opacity:0}
+.co-obadge.off{background:#fff;color:var(--muted);border:2px solid var(--line)}
+.co-obadge.sync{background:var(--green);color:#fff}
+.co-sweep{position:absolute;top:0;bottom:0;left:0;width:200px;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(0,168,89,.30),transparent)}
+
+/* ---------- bottom tally ---------- */
+.co-tally{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:26px}
+.co-tchip{display:flex;align-items:center;gap:14px;padding:14px 26px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16)}
+.co-tchip .ci{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.14);display:flex;
+  align-items:center;justify-content:center}
+.co-tchip .ci svg{width:24px;height:24px}
+.co-tchip .tx{font-size:25px;font-weight:800;color:rgba(255,255,255,.62)}
+.co-tchip .ck{font-size:26px;font-weight:900;color:#fff;opacity:0;width:28px;text-align:center;margin-left:2px}
+
+/* ---------- end card ---------- */
+.co-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:120px}
+.co-end .e1{font-size:104px;font-weight:800;letter-spacing:-2px;color:#fff;line-height:1.04}
+.co-end .e1 .g{color:var(--green-l)}
+</style>
+</head>
+<body>
+<div id="co-stage" data-composition-id="exh-collect" data-start="0" data-width="1920" data-height="1080" data-duration="24" data-fps="30" style="position:absolute;inset:0;width:1920px;height:1080px">
+
+  <div id="co-bg" class="clip" data-start="0" data-duration="24" data-track-index="0"></div>
+  <audio id="co-vo"    class="clip" data-start="0" data-duration="24" data-track-index="10" src="assets/voiceover.mp3"></audio>
+  <audio id="co-music" class="clip" data-start="0" data-duration="24" data-track-index="11" src="assets/music.mp3" loop data-volume="0.10"></audio>
+
+  <!-- ============ INTRO (0–3) ============ -->
+  <div id="co-intro" class="co-cap clip" data-start="0" data-duration="3" data-track-index="1">
+    Capture every lead.<span class="sub">Three ways — matched to the moment.</span>
+  </div>
+  <div id="co-icons" class="co-iconrow clip" data-start="0" data-duration="3" data-track-index="13">
+    <div class="co-prev" id="co-prev1">
+      <div class="gl"><svg viewBox="0 0 24 24" fill="#00a859"><path d="M13 2 L4 14 H11 L9 22 L20 9 H13 Z"/></svg></div>
+      <div class="sit">In a hurry?</div><div class="mth">Badge scan</div>
+    </div>
+    <div class="co-prev" id="co-prev2">
+      <div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="#00a859" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 H18 L14 4 M20 16 H6 L10 20"/></svg></div>
+      <div class="sit">Interested?</div><div class="mth">Scan your QR</div>
+    </div>
+    <div class="co-prev" id="co-prev3">
+      <div class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="#00a859" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 a10 10 0 0 1 14 0 M8 16 a5.5 5.5 0 0 1 8 0 M12 19.5 h.01 M3 3 L21 21"/></svg></div>
+      <div class="sit">WiFi dead?</div><div class="mth">Offline form</div>
+    </div>
+  </div>
+
+  <!-- ============ B1 — BADGE SCAN · the rusher (3–10) ============ -->
+  <div id="co-cap1" class="co-cap clip" data-start="3" data-duration="7" data-track-index="2">
+    <span class="sit">In a hurry?</span> Scan their badge.<span class="sub">~2 seconds — the queue keeps moving.</span>
+  </div>
+  <div id="co-phone1" class="co-phone clip" data-start="3" data-duration="7" data-track-index="3">
+    <div class="scr">
+      <div class="co-appbar"><span class="co-dot"></span><span class="co-appttl">Scan a badge</span></div>
+      <div class="co-secs" id="co-secs">~2s</div>
+      <div class="co-view" id="co-view">
+        <div class="co-target"></div>
+        <div class="co-brk tl" id="co-bk1"></div><div class="co-brk tr" id="co-bk2"></div>
+        <div class="co-brk bl" id="co-bk3"></div><div class="co-brk br" id="co-bk4"></div>
+        <div class="co-scanline" id="co-scan"></div>
+      </div>
+      <div class="co-lock" id="co-lock">Locked on</div>
+      <div class="co-note" id="co-notebox">
+        <div class="nl">Note</div>
+        <div class="nv" id="co-noteval">Bulk pricing · Q3</div>
+      </div>
+      <div class="co-savedchip" id="co-saved1">Saved to Cards &#10003;</div>
+    </div>
+  </div>
+
+  <!-- ============ B2 — ATTENDEE SCANS YOUR QR · the intentional (10–18) ============ -->
+  <div id="co-cap2" class="co-cap clip" data-start="10" data-duration="8" data-track-index="4">
+    <span class="sit">Interested?</span> They scan your QR.<span class="sub">Your card + catalog to them. Their lead to you.</span>
+  </div>
+  <svg id="co-thread" class="clip" data-start="10" data-duration="8" data-track-index="6" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <path id="co-threadpath" d="M620 470 C 880 360, 1150 360, 1300 520" fill="none"
+      stroke="#bff3da" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div id="co-bqr" class="clip" data-start="10" data-duration="8" data-track-index="13">
+    <div class="co-qr"></div>
+    <div class="lab">Your booth QR</div>
+  </div>
+  <div id="co-phone2" class="co-phone clip" data-start="10" data-duration="8" data-track-index="5">
+    <div class="scr">
+      <!-- received: card + catalog -->
+      <div class="co-screen co-recv" id="co-recv">
+        <div class="co-rhd">Landed on their phone</div>
+        <div class="co-tile" id="co-card2"><div class="ic">&#128179;</div>
+          <div><div class="tt">Your card</div><div class="ts">Saved to wallet</div></div></div>
+        <div class="co-tile" id="co-cat2"><div class="ic">&#128214;</div>
+          <div><div class="tt">Your catalog</div><div class="ts">Saved &#10003;</div></div></div>
+      </div>
+      <!-- their lead form back to you -->
+      <div class="co-screen co-form2" id="co-form2">
+        <div class="co-fhd">They share back</div>
+        <div class="co-field"><span class="lb">Name</span><span class="vl" id="co-v1">Arjun Mehta</span></div>
+        <div class="co-field"><span class="lb">Phone</span><span class="vl" id="co-v2">+91 98&bull;&bull;&bull; &bull;&bull;42</span></div>
+        <div class="co-field"><span class="lb">Company</span><span class="vl" id="co-v3">Nova Robotics</span></div>
+        <div class="co-share" id="co-share">
+          <span class="nx">Next time — one tap</span><span class="bt">Share my card</span>
+          <span class="co-ripple" id="co-ripple"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ B3 — OFFLINE BOOTH FORM · bad WiFi (18–24) ============ -->
+  <div id="co-cap3" class="co-cap clip" data-start="18" data-duration="6" data-track-index="7">
+    <span class="sit">WiFi dead?</span> The booth form works offline.<span class="sub">Saves now. Syncs the moment you're back.</span>
+  </div>
+  <div id="co-laptop" class="clip" data-start="18" data-duration="6" data-track-index="9">
+    <div class="co-lid">
+      <div class="co-lscr">
+        <div class="co-lhd"><span class="co-ltitle">Booth lead form</span>
+          <span class="co-wifiwrap">
+            <span class="co-wifi on" id="co-wifi-on"><span>&#9679;</span> Online</span>
+            <span class="co-wifi off" id="co-wifi-off"><span>&#9679;</span> No connection</span>
+          </span></div>
+        <div class="co-lfield"><span class="lb">Name</span><span class="vl" id="co-l1">Sara Iyer</span></div>
+        <div class="co-lfield"><span class="lb">Company</span><span class="vl" id="co-l2">Meridian Tools</span></div>
+        <div class="co-lfield"><span class="lb">Interest</span><span class="vl" id="co-l3">Distributor enquiry</span></div>
+        <div class="co-sweep" id="co-sweep"></div>
+        <div class="co-obadge off" id="co-off">Saved offline</div>
+        <div class="co-obadge sync" id="co-sync">Synced &#10003;</div>
+      </div>
+    </div>
+    <div class="co-base"></div>
+  </div>
+
+  <!-- ============ BOTTOM TALLY (3–24) ============ -->
+  <div id="co-tally" class="co-tally clip" data-start="3" data-duration="21" data-track-index="12">
+    <div class="co-tchip" id="co-t1">
+      <span class="ci"><svg viewBox="0 0 24 24" fill="#00a859"><path d="M13 2 L4 14 H11 L9 22 L20 9 H13 Z"/></svg></span>
+      <span class="tx">Badge</span><span class="ck">&#10003;</span></div>
+    <div class="co-tchip" id="co-t2">
+      <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#00a859" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 H18 L14 4 M20 16 H6 L10 20"/></svg></span>
+      <span class="tx">QR · two-way</span><span class="ck">&#10003;</span></div>
+    <div class="co-tchip" id="co-t3">
+      <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#00a859" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 a10 10 0 0 1 14 0 M8 16 a5.5 5.5 0 0 1 8 0 M12 19.5 h.01 M3 3 L21 21"/></svg></span>
+      <span class="tx">Offline form</span><span class="ck">&#10003;</span></div>
+  </div>
+
+  <!-- ============ END CARD (22–24) ============ -->
+  <div id="co-end" class="co-end clip" data-start="22" data-duration="2" data-track-index="14">
+    <div class="e1">Three ways.<br>Every lead — <span class="g">captured.</span></div>
+  </div>
+
+  <img id="co-watermark" class="clip" data-start="0" data-duration="24" data-track-index="8"
+    src="assets/cc-light.png" style="position:absolute;bottom:44px;left:48px;width:150px;opacity:.7;pointer-events:none">
+
+<script>
+const $=s=>document.querySelector(s);
+
+/* ---------- initial states ---------- */
+gsap.set('#co-intro',{opacity:0,y:24});
+gsap.set(['#co-prev1','#co-prev2','#co-prev3'],{opacity:0,y:30});
+
+gsap.set(['#co-cap1','#co-cap2','#co-cap3'],{opacity:0,y:24});
+
+// B1
+gsap.set('#co-phone1',{opacity:0,y:60});
+gsap.set(['#co-bk1','#co-bk2','#co-bk3','#co-bk4'],{borderColor:'#ffffff'});
+gsap.set('#co-scan',{opacity:0});
+gsap.set('#co-lock',{opacity:0,y:10});
+gsap.set('#co-notebox',{opacity:0,y:12});
+gsap.set('#co-noteval',{clipPath:'inset(0 100% 0 0)'});
+gsap.set('#co-saved1',{opacity:0,y:14});
+gsap.set('#co-secs',{opacity:0,scale:.6});
+
+// B2
+gsap.set('#co-phone2',{opacity:0,y:60});
+gsap.set('#co-bqr',{opacity:0,scale:.94});
+gsap.set('#co-threadpath',{strokeDasharray:560,strokeDashoffset:560,opacity:0});
+gsap.set('#co-card2',{opacity:0,rotationY:-90});
+gsap.set('#co-cat2',{opacity:0,y:20});
+gsap.set('#co-form2',{opacity:0});
+gsap.set(['#co-v1','#co-v2','#co-v3'],{opacity:0});
+gsap.set('#co-share',{opacity:0,y:18});
+gsap.set('#co-ripple',{opacity:0,scale:.3});
+
+// B3
+gsap.set('#co-laptop',{opacity:0,y:50});
+gsap.set(['#co-l1','#co-l2','#co-l3'],{opacity:0});
+gsap.set('#co-wifi-off',{opacity:0});
+gsap.set('#co-off',{opacity:0,y:10});
+gsap.set('#co-sync',{opacity:0,y:10});
+gsap.set('#co-sweep',{opacity:0});
+
+// tally + end
+gsap.set('#co-tally',{opacity:0});
+gsap.set('#co-end',{opacity:0});
+gsap.set('#co-end .e1',{opacity:0,y:30});
+
+const tl=gsap.timeline({paused:true});
+
+/* seek-safe chip lighting — pure tweens (no classList), so the renderer's
+   timeline priming/seeking can't leave chips stuck-lit. */
+function lightChip(id,t){
+  tl.to(id,{backgroundColor:'rgba(255,255,255,0.16)',borderColor:'rgba(255,255,255,0.5)',duration:.4,ease:'power2.out'},t);
+  tl.to(id+' .ci',{backgroundColor:'#ffffff',duration:.4,ease:'power2.out'},t);
+  tl.to(id+' .tx',{color:'#ffffff',duration:.4,ease:'power2.out'},t);
+  tl.fromTo(id+' .ck',{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},t);
+}
+
+/* ============ INTRO (0–3) ============ */
+tl.to('#co-intro',{opacity:1,y:0,duration:.5,ease:'power3.out'},0.3);
+tl.to(['#co-prev1','#co-prev2','#co-prev3'],{opacity:1,y:0,duration:.5,stagger:.14,ease:'power2.out'},0.9);
+tl.to(['#co-prev1','#co-prev2','#co-prev3'],{opacity:0,y:-20,duration:.4,stagger:.06,ease:'power2.in'},2.4);
+tl.to('#co-intro',{opacity:0,y:-24,duration:.4,ease:'power2.in'},2.5);
+tl.set(['#co-intro','#co-icons'],{opacity:0},3.0);
+
+/* tally band fades up as the first method begins */
+tl.to('#co-tally',{opacity:1,duration:.5,ease:'power2.out'},3.0);
+
+/* ============ B1 — badge scan (3–10) ============ */
+tl.to('#co-cap1',{opacity:1,y:0,duration:.5,ease:'power2.out'},3.2);
+tl.to('#co-phone1',{opacity:1,y:0,duration:.6,ease:'power3.out'},3.4);
+tl.to('#co-secs',{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},4.0);
+// scan sweep
+tl.to('#co-scan',{opacity:1,duration:.2},4.4);
+tl.fromTo('#co-scan',{y:0},{y:262,duration:1.3,ease:'power1.inOut'},4.4);
+tl.to('#co-scan',{opacity:0,duration:.2},5.7);
+// lock on
+tl.to(['#co-bk1','#co-bk2','#co-bk3','#co-bk4'],{borderColor:'#00a859',duration:.25,ease:'power2.out'},5.7);
+tl.fromTo(['#co-bk1','#co-bk2','#co-bk3','#co-bk4'],{scale:1},{scale:1.12,duration:.18,yoyo:true,repeat:1,ease:'power2.out'},5.7);
+tl.to('#co-lock',{opacity:1,y:0,duration:.35,ease:'back.out(1.6)'},5.95);
+// type the note
+tl.to('#co-notebox',{opacity:1,y:0,duration:.35,ease:'power2.out'},6.3);
+tl.to('#co-noteval',{clipPath:'inset(0 0% 0 0)',duration:1.0,ease:'steps(20)'},6.6);
+// saved
+tl.to('#co-saved1',{opacity:1,y:0,duration:.4,ease:'back.out(1.5)'},7.9);
+// light tally #1
+lightChip('#co-t1',8.2);
+// exit
+tl.to('#co-cap1',{opacity:0,y:-18,duration:.4,ease:'power2.in'},9.3);
+tl.to('#co-phone1',{opacity:0,y:-40,duration:.45,ease:'power2.in'},9.4);
+tl.set('#co-phone1',{opacity:0},9.9);
+
+/* ============ B2 — attendee scans your QR (10–18) ============ */
+tl.to('#co-cap2',{opacity:1,y:0,duration:.5,ease:'power2.out'},10.2);
+tl.to('#co-bqr',{opacity:1,scale:1,duration:.5,ease:'power3.out'},10.4);
+tl.to('#co-phone2',{opacity:1,y:0,duration:.6,ease:'power3.out'},10.6);
+// thread ignites inbound (QR -> phone)
+tl.to('#co-threadpath',{opacity:1,duration:.2},11.1);
+tl.to('#co-threadpath',{strokeDashoffset:0,duration:1.0,ease:'power1.inOut'},11.1);
+// card + catalog land
+tl.to('#co-card2',{opacity:1,rotationY:0,duration:.6,ease:'power3.out'},11.6);
+tl.to('#co-cat2',{opacity:1,y:0,duration:.5,ease:'power2.out'},12.2);
+tl.to('#co-threadpath',{opacity:0,duration:.4},12.8);
+// flip phone to their lead form
+tl.to('#co-recv',{opacity:0,duration:.4,ease:'power2.in'},13.2);
+tl.to('#co-form2',{opacity:1,duration:.4,ease:'power2.out'},13.5);
+tl.to('#co-v1',{opacity:1,duration:.25},13.9);
+tl.to('#co-v2',{opacity:1,duration:.25},14.3);
+tl.to('#co-v3',{opacity:1,duration:.25},14.7);
+// return visit: one-tap share + ripple
+tl.to('#co-share',{opacity:1,y:0,duration:.45,ease:'back.out(1.4)'},15.4);
+tl.fromTo('#co-ripple',{opacity:.85,scale:.3},{opacity:0,scale:3.4,duration:.8,ease:'power2.out'},16.0);
+tl.fromTo('#co-share',{scale:1},{scale:.97,duration:.16,yoyo:true,repeat:1,ease:'power2.out'},16.1);
+// light tally #2
+lightChip('#co-t2',16.6);
+// exit
+tl.to('#co-cap2',{opacity:0,y:-18,duration:.4,ease:'power2.in'},17.3);
+tl.to(['#co-phone2','#co-bqr'],{opacity:0,y:-36,duration:.45,ease:'power2.in'},17.4);
+tl.set(['#co-phone2','#co-bqr'],{opacity:0},17.9);
+
+/* ============ B3 — offline booth form (18–24) ============ */
+tl.to('#co-cap3',{opacity:1,y:0,duration:.5,ease:'power2.out'},18.2);
+tl.to('#co-laptop',{opacity:1,y:0,duration:.6,ease:'power3.out'},18.4);
+// attendee types into the form
+tl.to('#co-l1',{opacity:1,duration:.25},19.0);
+tl.to('#co-l2',{opacity:1,duration:.25},19.4);
+tl.to('#co-l3',{opacity:1,duration:.25},19.8);
+// wifi drops — crossfade online -> no-connection (reversible)
+tl.to('#co-wifi-on',{opacity:0,duration:.2,ease:'power2.out'},20.2);
+tl.fromTo('#co-wifi-off',{opacity:0,scale:.9},{opacity:1,scale:1,duration:.28,ease:'back.out(1.4)'},20.2);
+tl.to('#co-off',{opacity:1,y:0,duration:.4,ease:'back.out(1.6)'},20.5);
+// wifi returns -> sync sweep
+tl.to('#co-off',{opacity:0,duration:.3,ease:'power2.in'},21.2);
+tl.to('#co-wifi-off',{opacity:0,duration:.2,ease:'power2.in'},21.4);
+tl.to('#co-wifi-on',{opacity:1,duration:.2,ease:'power2.out'},21.4);
+tl.to('#co-sweep',{opacity:1,duration:.15},21.5);
+tl.fromTo('#co-sweep',{x:-200},{x:760,duration:.9,ease:'power1.inOut'},21.5);
+tl.to('#co-sweep',{opacity:0,duration:.2},22.3);
+tl.to('#co-sync',{opacity:1,y:0,duration:.4,ease:'back.out(1.6)'},21.9);
+// light tally #3
+tl.add(()=>$('#co-t3').classList.add('lit'),22.0);
+tl.fromTo('#co-t3',{scale:1},{scale:1.08,duration:.2,yoyo:true,repeat:1,ease:'power2.out'},22.0);
+
+/* ============ END HOLD (22.4–24) ============ */
+tl.to('#co-cap3',{opacity:0,y:-18,duration:.4,ease:'power2.in'},22.6);
+tl.to('#co-laptop',{opacity:0,y:-30,duration:.5,ease:'power2.in'},22.7);
+tl.to('#co-end',{opacity:1,duration:.3},22.8);
+tl.to('#co-end .e1',{opacity:1,y:0,duration:.6,ease:'power3.out'},23.0);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['exh-collect']=tl;
+</script>
+</div>
+</body>
+</html>

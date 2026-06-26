@@ -1,0 +1,11 @@
+CallCards Exhibitor — Part B: Collect
+Three capture methods matched to attendee intent. Green throughout.
+Duration: ~24s | Format: 16:9 | Style: green kinetic typography + UI motion mockups
+
+[0:00-0:03] Capture every lead — three ways, matched to the moment.
+
+[0:03-0:10] In a hurry? Scan their badge, add a note. Two seconds, and the queue keeps moving.
+
+[0:10-0:18] Genuinely interested? They scan your QR. Your card and catalog land on their phone, and they share their details back. Next time, one tap.
+
+[0:18-0:24] WiFi dead zone? The booth form works offline, and syncs the moment you're back.
