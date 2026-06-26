@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>CallCards Exhibitor — Payoff</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;font-family:'Inter','Segoe UI',sans-serif;background:#00a859}
+#pf-stage{position:absolute;inset:0;width:1920px;height:1080px}
+#pf-bg{position:absolute;inset:0;background:#00a859}
+.pf-cap{position:absolute;top:90px;left:0;right:0;text-align:center;font-size:54px;font-weight:800;
+  letter-spacing:-1px;color:#fff;line-height:1.1;padding:0 200px}
+.slot{position:absolute;left:50%;top:580px;transform:translate(-50%,-50%);width:1300px;min-height:520px;
+  background:#fff;border-radius:28px;box-shadow:0 36px 90px rgba(0,0,0,.24);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:60px}
+.slot .tag{font-size:24px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#00a859}
+.slot .ttl{font-size:50px;font-weight:800;color:#0d1f35;text-align:center;line-height:1.15}
+.slot .todo{font-size:27px;color:#64748b;text-align:center;line-height:1.45}
+.cta-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:52px;padding:120px}
+.cta-headline{font-size:120px;font-weight:800;color:#fff;text-align:center;line-height:1.05;letter-spacing:-2px}
+.cta-headline .g{color:#00a859}
+.url-bar{background:#e8eef5;border-radius:20px;padding:30px 64px;display:flex;align-items:center}
+.url-prefix{font-size:48px;font-weight:500;color:#94a3b8}
+.url-domain{font-size:58px;font-weight:800;color:#0d1f35;letter-spacing:-.5px}
+</style>
+</head>
+<body>
+<div id="pf-stage" data-composition-id="exh-payoff" data-start="0" data-width="1920" data-height="1080" data-duration="10" data-fps="30" style="position:absolute;inset:0;width:1920px;height:1080px">
+  <div id="pf-bg" class="clip" data-start="0" data-duration="10" data-track-index="0"></div>
+  <audio id="pf-vo"    class="clip" data-start="0" data-duration="10" data-track-index="10" src="assets/voiceover.mp3"></audio>
+  <audio id="pf-music" class="clip" data-start="0" data-duration="10" data-track-index="11" src="assets/music.mp3" loop data-volume="0.10"></audio>
+
+  <div id="pf-cap" class="pf-cap clip" data-start="0" data-duration="5" data-track-index="1">Every lead, every method — one dashboard.</div>
+  <div id="pf-slot" class="slot clip" data-start="0" data-duration="5" data-track-index="2">
+    <div class="tag">Payoff · dashboard</div>
+    <div class="ttl">One dashboard, source-tagged, export</div>
+    <div class="todo">TODO: lead rows stream in tagged Badge / QR / Form, notes + favorite stars, Export button, count up. Same-day follow-up.</div>
+  </div>
+
+  <div id="pf-cta" class="cta-wrap clip" data-start="5" data-duration="5" data-track-index="3">
+    <div class="cta-headline">Any device.<br>Offline. <span class="g">Yours.</span></div>
+    <div class="url-bar"><span class="url-prefix">https://</span><span class="url-domain">call.cards</span></div>
+  </div>
+
+  <img id="pf-watermark" class="clip" data-start="0" data-duration="5" data-track-index="8"
+    src="assets/cc-light.png" style="position:absolute;bottom:44px;left:48px;width:150px;opacity:.7;pointer-events:none">
+
+<script>
+gsap.set('#pf-cap',{opacity:0,y:24});
+gsap.set('#pf-slot',{opacity:0,scale:.96});
+gsap.set('#pf-cta',{opacity:0});
+gsap.set('.cta-headline',{opacity:0,y:36});
+gsap.set('.url-bar',{opacity:0,y:24});
+const tl=gsap.timeline({paused:true});
+tl.to('#pf-cap',{opacity:1,y:0,duration:.5,ease:'power2.out'},0.2);
+tl.to('#pf-slot',{opacity:1,scale:1,duration:.5,ease:'power2.out'},0.4);
+tl.to('#pf-bg',{backgroundColor:'#0d1f35',duration:.8,ease:'power2.inOut'},5.0);
+tl.to('#pf-cta',{opacity:1,duration:.3},5.1);
+tl.to('.cta-headline',{opacity:1,y:0,duration:.6,ease:'power3.out'},5.4);
+tl.to('.url-bar',{opacity:1,y:0,duration:.5,ease:'power2.out'},6.2);
+window.__timelines = window.__timelines || {};
+window.__timelines['exh-payoff']=tl;
+</script>
+</div>
+</body>
+</html>

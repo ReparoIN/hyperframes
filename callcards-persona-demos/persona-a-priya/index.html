@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>CallCards — Persona A (Priya, Booth Operator)</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#f5f4f0; --green:#00a859; --green-d:#008f4c; --navy:#0d1f35;
+  --ink:#0d1f35; --muted:#64748b; --line:#e6e9ee;
+}
+body{width:1920px;height:1080px;overflow:hidden;
+  font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--cream)}
+#stage{position:absolute;inset:0;width:1920px;height:1080px}
+#bg{position:absolute;inset:0;background:var(--cream)}
+
+/* ---------- kinetic typography ---------- */
+.center-wrap{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;padding:120px;text-align:center}
+.kt{font-weight:800;letter-spacing:-1.5px;line-height:1.08;color:var(--ink)}
+.kt.l1{font-size:96px}
+.kt.l2{font-size:96px}
+.kt.l3{font-size:84px;color:var(--muted)}
+.kt .hl{color:var(--green)}
+.pivot{font-size:108px;font-weight:800;letter-spacing:-2px;color:#fff;line-height:1.05}
+
+/* floating paper-form cards (problem) */
+.paper{position:absolute;width:240px;height:300px;background:#fff;border-radius:14px;
+  box-shadow:0 24px 60px rgba(13,31,53,.16);border:1px solid var(--line);padding:26px}
+.paper .ln{height:14px;border-radius:7px;background:#e9ebef;margin-bottom:16px}
+.paper .ln.s{width:60%}
+.p1{top:150px;left:240px;transform:rotate(-9deg)}
+.p2{top:520px;left:380px;transform:rotate(6deg)}
+.p3{top:230px;right:250px;transform:rotate(11deg)}
+
+/* ---------- captions on green ---------- */
+.cap{position:absolute;top:96px;left:0;right:0;text-align:center;
+  font-size:60px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1.1;padding:0 160px}
+.cap .sub{display:block;font-size:34px;font-weight:600;color:rgba(255,255,255,.82);margin-top:16px;letter-spacing:0}
+
+/* ---------- device frames ---------- */
+.phone{position:absolute;width:420px;height:860px;background:#fff;border-radius:54px;
+  box-shadow:0 40px 100px rgba(0,0,0,.28);border:14px solid #0b1626;overflow:hidden}
+.phone .scr{position:absolute;inset:0;background:#fff;border-radius:40px;overflow:hidden}
+#phone{top:130px;left:760px}
+
+.screen-pad{padding:40px 34px}
+.appbar{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--green)}
+.urlmini{font-size:26px;font-weight:700;color:var(--ink)}
+.urlmini .pre{color:#94a3b8;font-weight:500}
+
+/* QR view */
+.qr-view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:#fff}
+.qr{width:300px;height:300px;border-radius:24px;background:
+  conic-gradient(#0d1f35 25%,#fff 0 50%,#0d1f35 0 75%,#fff 0) 0 0/72px 72px,
+  linear-gradient(#0d1f35,#0d1f35) center/100% 100%;
+  position:relative;box-shadow:inset 0 0 0 14px #fff,0 0 0 3px var(--line)}
+.qr::after{content:"";position:absolute;inset:64px;border-radius:14px;background:#fff;
+  box-shadow:0 0 0 10px #fff;background-image:
+  radial-gradient(circle at 30% 30%, #0d1f35 0 14%, transparent 0),
+  radial-gradient(circle at 70% 70%, #0d1f35 0 14%, transparent 0)}
+.qr-cap{font-size:30px;font-weight:700;color:var(--muted)}
+.scanline{position:absolute;left:60px;right:60px;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,var(--green),transparent);top:140px;opacity:0}
+
+/* form view */
+.form-view{position:absolute;inset:0;background:#fff;opacity:0}
+.form-hd{font-size:34px;font-weight:800;color:var(--ink);margin-bottom:22px}
+.field{height:74px;border:2px solid var(--line);border-radius:16px;margin-bottom:18px;
+  display:flex;align-items:center;padding:0 22px;gap:14px}
+.field .lab{font-size:24px;color:#9aa4b2;font-weight:600}
+.field .val{font-size:26px;color:var(--ink);font-weight:700;opacity:0}
+.submit{height:84px;border-radius:18px;background:var(--green);color:#fff;font-size:30px;
+  font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:8px;letter-spacing:.3px}
+.submit.pressed{transform:scale(.97);background:var(--green-d)}
+.tick{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.96);opacity:0}
+.tick .ring{width:160px;height:160px;border-radius:50%;background:var(--green);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:96px;font-weight:900}
+
+/* device row (multi-device sync) */
+.devrow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:70px}
+.dev{background:#fff;border-radius:26px;box-shadow:0 36px 90px rgba(0,0,0,.26);
+  border:10px solid #0b1626;overflow:hidden;position:relative}
+.dev.tab{width:520px;height:680px;border-radius:34px}
+.dev.lap{width:760px;height:480px;border-radius:22px}
+.dev.ph{width:300px;height:620px;border-radius:40px}
+.dev .scr2{position:absolute;inset:0;background:#fff;padding:30px 26px;overflow:hidden}
+.lead-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.lead-title{font-size:26px;font-weight:800;color:var(--ink)}
+.lead-count{font-size:24px;font-weight:800;color:var(--green);position:relative;width:54px;height:30px}
+.lead-count span{position:absolute;right:0;top:0}
+.lead-count .n2{opacity:0}
+.row{height:64px;border-radius:12px;background:#f4f6f9;margin-bottom:12px;display:flex;
+  align-items:center;padding:0 18px;gap:12px}
+.row .av{width:34px;height:34px;border-radius:50%;background:#cfd6df;flex:none}
+.row .nm{height:12px;border-radius:6px;background:#d3d9e1;width:55%}
+.row.fresh{background:#e6f7ef}
+.row.fresh .av{background:var(--green)}
+.row.fresh .nm{background:#9fe3c4}
+
+/* offline badges */
+.wifi{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:10px;
+  font-size:20px;font-weight:800;padding:8px 16px;border-radius:999px;background:#fde8e8;color:#c0392b;opacity:0}
+.wifi.on{background:#e6f7ef;color:var(--green-d)}
+.badge{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;font-size:24px;
+  font-weight:800;padding:14px 28px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.14);opacity:0}
+.badge.off{background:#fff;color:var(--muted);border:2px solid var(--line)}
+.badge.sync{background:var(--green);color:#fff}
+
+/* cursor */
+#cursor{position:absolute;top:0;left:0;width:54px;height:54px;z-index:200;opacity:0;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+
+/* CTA */
+.cta-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:56px;padding:120px}
+.cta-headline{font-size:128px;font-weight:800;color:#fff;text-align:center;line-height:1.04;letter-spacing:-2px}
+.cta-headline .g{color:var(--green)}
+.url-bar{background:#e8eef5;border-radius:20px;padding:30px 64px;display:flex;align-items:center}
+.url-prefix{font-size:48px;font-weight:500;color:#94a3b8}
+.url-domain{font-size:58px;font-weight:800;color:#0d1f35;letter-spacing:-.5px}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="callcards-persona-a-priya" data-start="0" data-width="1920" data-height="1080" data-duration="39" data-fps="30" style="position:absolute;inset:0;width:1920px;height:1080px">
+
+  <div id="bg" class="clip" data-start="0" data-duration="39" data-track-index="0"></div>
+  <audio id="vo"    class="clip" data-start="0" data-duration="39" data-track-index="10" src="assets/voiceover.mp3"></audio>
+  <audio id="music" class="clip" data-start="0" data-duration="39" data-track-index="11" src="assets/music.mp3" loop data-volume="0.10"></audio>
+
+  <!-- SCENE 1: HOOK (cream) -->
+  <div id="hook" class="clip" data-start="0" data-duration="6" data-track-index="1">
+    <div class="paper p1" id="pp1"><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div></div>
+    <div class="paper p2" id="pp2"><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div></div>
+    <div class="paper p3" id="pp3"><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div></div>
+    <div class="center-wrap">
+      <div class="kt l1" id="h1">It's expo day.</div>
+      <div class="kt l2" id="h2">Visitors arriving in <span class="hl">waves</span>.</div>
+      <div class="kt l3" id="h3">And you're still writing names on paper.</div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: PIVOT (transition) -->
+  <div id="pivot" class="clip" data-start="4" data-duration="2.2" data-track-index="2">
+    <div class="center-wrap"><div class="pivot" id="pv">What if your booth<br>just <span style="color:#bff3da">captured them</span> for you?</div></div>
+  </div>
+
+  <!-- PHONE (scan + form) -->
+  <div id="phone" class="phone clip" data-start="6" data-duration="14" data-track-index="3">
+    <div class="scr">
+      <!-- QR view -->
+      <div class="qr-view" id="qrview">
+        <div class="appbar"><span class="dot"></span><span class="urlmini"><span class="pre">https://</span>call.cards</span></div>
+        <div class="qr"></div>
+        <div class="qr-cap">Scan to open</div>
+        <div class="scanline" id="scanline"></div>
+      </div>
+      <!-- Form view -->
+      <div class="form-view screen-pad" id="formview">
+        <div class="appbar"><span class="dot"></span><span class="urlmini"><span class="pre">https://</span>call.cards</span></div>
+        <div class="form-hd">Booth lead form</div>
+        <div class="field"><span class="lab">Name</span><span class="val" id="f1">Priya Nair</span></div>
+        <div class="field"><span class="lab">Phone</span><span class="val" id="f2">+91 98••• •••21</span></div>
+        <div class="field"><span class="lab">Email</span><span class="val" id="f3">priya@acme.in</span></div>
+        <div class="field"><span class="lab">Company</span><span class="val" id="f4">Acme Industries</span></div>
+        <div class="submit" id="submitbtn">Submit</div>
+        <div class="tick" id="tick"><div class="ring">&#10003;</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEVICE ROW (multi-device + offline) -->
+  <div id="devices" class="clip" data-start="20" data-duration="14" data-track-index="4">
+    <div class="devrow">
+      <!-- phone -->
+      <div class="dev ph" id="devA">
+        <div class="scr2">
+          <div class="lead-hd"><span class="lead-title">Leads</span>
+            <span class="lead-count"><span class="n1">23</span><span class="n2">24</span></span></div>
+          <div class="row"><span class="av"></span><span class="nm"></span></div>
+          <div class="row"><span class="av"></span><span class="nm"></span></div>
+          <div class="row fresh"><span class="av"></span><span class="nm"></span></div>
+          <div class="wifi on"><span>&#9679;</span> Online</div>
+        </div>
+      </div>
+      <!-- tablet -->
+      <div class="dev tab" id="devB">
+        <div class="scr2">
+          <div class="lead-hd"><span class="lead-title">Booth leads</span>
+            <span class="lead-count"><span class="n1">23</span><span class="n2">24</span></span></div>
+          <div class="row"><span class="av"></span><span class="nm"></span></div>
+          <div class="row"><span class="av"></span><span class="nm"></span></div>
+          <div class="row"><span class="av"></span><span class="nm"></span></div>
+          <div class="row fresh"><span class="av"></span><span class="nm"></span></div>
+          <div class="wifi" id="wifiB"><span>&#9679;</span> No connection</div>
+          <div class="badge off" id="badgeOff">Saved offline</div>
+          <div class="badge sync" id="badgeSync">Synced &#10003;</div>
+        </div>
+      </div>
+      <!-- laptop -->
+      <div class="dev lap" id="devC">
+        <div class="scr2">
+          <div class="lead-hd"><span class="lead-title">Booth dashboard</span>
+            <span class="lead-count"><span class="n1">23</span><span class="n2">24</span></span></div>
+          <div class="row"><span class="av"></span><span class="nm"></span></div>
+          <div class="row fresh"><span class="av"></span><span class="nm"></span></div>
+          <div class="wifi on"><span>&#9679;</span> Online</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPTIONS -->
+  <div class="cap clip" id="cap1" data-start="6"  data-duration="8" data-track-index="5">Scan. Open in any browser.<span class="sub">No app to download. Nothing to install.</span></div>
+  <div class="cap clip" id="cap2" data-start="14" data-duration="6" data-track-index="12">Six fields. Tap submit.<span class="sub">The visitor types. You keep the lead.</span></div>
+  <div class="cap clip" id="cap3" data-start="20" data-duration="8" data-track-index="13">Live on every device.<span class="sub">One shared list. Your whole team sees it.</span></div>
+  <div class="cap clip" id="cap4" data-start="28" data-duration="6" data-track-index="14">WiFi drops? It doesn't care.<span class="sub">Saves offline. Syncs when you're back.</span></div>
+
+  <!-- CURSOR -->
+  <svg id="cursor" class="clip" data-start="6" data-duration="14" data-track-index="6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.5 L12 14 L19 14 Z" fill="#fff" stroke="#0d1f35" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- CTA -->
+  <div class="cta-wrap clip" id="cta" data-start="34" data-duration="5" data-track-index="7">
+    <div class="cta-headline" id="ctah">Any device.<br>Offline. <span class="g">Yours.</span></div>
+    <div class="url-bar" id="ctaurl"><span class="url-prefix">https://</span><span class="url-domain">call.cards</span></div>
+  </div>
+
+  <img id="watermark" class="clip" data-start="6" data-duration="33" data-track-index="8"
+    src="assets/cc-light.png" style="position:absolute;bottom:44px;left:48px;width:150px;opacity:.7;pointer-events:none">
+
+<script>
+const $=s=>document.querySelector(s);
+// initial states
+gsap.set(['#h1','#h2','#h3'],{opacity:0,y:40});
+gsap.set(['#pp1','#pp2','#pp3'],{opacity:0,scale:.9});
+gsap.set('#pivot',{opacity:0});gsap.set('#pv',{opacity:0,y:30});
+gsap.set('#phone',{opacity:0,y:60});
+gsap.set('#formview',{opacity:0});
+gsap.set('#scanline',{opacity:0});
+gsap.set(['#f1','#f2','#f3','#f4'],{opacity:0});
+gsap.set('#tick',{opacity:0});
+gsap.set('#devices',{opacity:0});
+gsap.set('.dev .fresh',{opacity:0,y:-14});
+gsap.set('.n2',{opacity:0});
+gsap.set('#wifiB',{opacity:0});gsap.set('#badgeOff',{opacity:0});gsap.set('#badgeSync',{opacity:0});
+gsap.set(['#cap1','#cap2','#cap3','#cap4'],{opacity:0,y:24});
+gsap.set('#cursor',{opacity:0,x:980,y:430});
+gsap.set('#cta',{opacity:0});gsap.set('#ctah',{opacity:0,y:36});gsap.set('#ctaurl',{opacity:0,y:24});
+
+const tl=gsap.timeline({paused:true});
+
+/* SCENE 1 — hook (cream) */
+tl.to('#h1',{opacity:1,y:0,duration:.5,ease:'power3.out'},0.3);
+tl.to('#h2',{opacity:1,y:0,duration:.5,ease:'power3.out'},1.4);
+tl.to(['#pp1','#pp2','#pp3'],{opacity:1,scale:1,duration:.6,stagger:.12,ease:'power2.out'},2.4);
+tl.to('#h3',{opacity:1,y:0,duration:.5,ease:'power3.out'},2.9);
+tl.to(['#h1','#h2','#h3'],{opacity:0,y:-30,duration:.4,ease:'power2.in'},3.9);
+
+/* SCENE 2 — pivot + bg shift cream -> green */
+tl.to('#pivot',{opacity:1,duration:.01},4.0);
+tl.to('#pv',{opacity:1,y:0,duration:.5,ease:'power3.out'},4.1);
+tl.to('#bg',{backgroundColor:'#00a859',duration:.9,ease:'power2.inOut'},4.2);
+tl.to(['#pp1','#pp2','#pp3'],{opacity:0,duration:.4},4.2);
+tl.to('#pv',{opacity:0,y:-24,duration:.4,ease:'power2.in'},5.7);
+
+/* SCENE 3 — scan */
+tl.to('#phone',{opacity:1,y:0,duration:.6,ease:'power3.out'},6.2);
+tl.fromTo('#cap1',{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:'power2.out'},6.4);
+tl.to('#cursor',{opacity:1,duration:.3},6.6);
+tl.to('#scanline',{opacity:1,duration:.2},7.0);
+tl.to('#scanline',{y:520,duration:1.4,ease:'power1.inOut'},7.0);
+tl.to('#scanline',{opacity:0,duration:.3},8.4);
+// flip to form
+tl.to('#qrview',{opacity:0,duration:.4},8.9);
+tl.to('#formview',{opacity:1,duration:.4},9.1);
+tl.to('#cap1',{opacity:0,y:-18,duration:.4},13.4);
+
+/* SCENE 3b — fill + submit */
+tl.fromTo('#cap2',{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:'power2.out'},14.0);
+tl.to('#cursor',{x:1090,y:360,duration:.5,ease:'power2.inOut'},14.0);
+tl.to('#f1',{opacity:1,duration:.25},14.5);
+tl.to('#f2',{opacity:1,duration:.25},15.1);
+tl.to('#f3',{opacity:1,duration:.25},15.7);
+tl.to('#f4',{opacity:1,duration:.25},16.3);
+tl.to('#cursor',{x:1110,y:660,duration:.6,ease:'power2.inOut'},16.8);
+tl.add(()=>$('#submitbtn').classList.add('pressed'),18.0);
+tl.add(()=>$('#submitbtn').classList.remove('pressed'),18.25);
+tl.to('#tick',{opacity:1,duration:.3,ease:'power2.out'},18.4);
+tl.fromTo('#tick .ring',{scale:.5},{scale:1,duration:.4,ease:'back.out(2)'},18.4);
+tl.to('#cursor',{opacity:0,duration:.3},19.0);
+tl.to('#phone',{opacity:0,y:-40,duration:.5,ease:'power2.in'},19.4);
+tl.to('#cap2',{opacity:0,y:-18,duration:.4},19.5);
+
+/* SCENE 4 — multi-device live sync */
+tl.to('#devices',{opacity:1,duration:.5,ease:'power2.out'},20.2);
+tl.fromTo('#cap3',{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:'power2.out'},20.4);
+tl.to('.dev .fresh',{opacity:1,y:0,duration:.5,stagger:.1,ease:'power3.out'},22.6);
+tl.to('.n1',{opacity:0,y:-16,duration:.3},23.0);
+tl.to('.n2',{opacity:1,y:0,duration:.3},23.1);
+tl.to('#cap3',{opacity:0,y:-18,duration:.4},27.4);
+
+/* SCENE 5 — offline (focus tablet) */
+tl.fromTo('#cap4',{opacity:0,y:24},{opacity:1,y:0,duration:.5,ease:'power2.out'},28.0);
+tl.to(['#devA','#devC'],{opacity:.25,scale:.94,duration:.5,ease:'power2.out'},28.0);
+tl.to('#devB',{scale:1.06,duration:.5,ease:'power2.out'},28.0);
+tl.to('#wifiB',{opacity:1,duration:.3},28.6);
+tl.to('#badgeOff',{opacity:1,y:0,duration:.4,ease:'back.out(1.6)'},29.4);
+tl.to('#badgeOff',{opacity:0,duration:.3},31.0);
+tl.to('#wifiB',{opacity:0,duration:.3},31.2);
+tl.add(()=>{const w=$('#wifiB');w.textContent='● Online';w.classList.add('on');},31.3);
+tl.to('#wifiB',{opacity:1,duration:.3},31.5);
+tl.to('#badgeSync',{opacity:1,y:0,duration:.4,ease:'back.out(1.6)'},31.8);
+tl.to(['#devA','#devC','#devB'],{opacity:1,scale:1,duration:.4,ease:'power2.out'},33.2);
+tl.to('#cap4',{opacity:0,y:-18,duration:.4},33.5);
+tl.to('#devices',{opacity:0,duration:.4,ease:'power2.in'},33.6);
+tl.set('#devices',{opacity:0},34.0);
+
+/* SCENE 6 — CTA, bg green -> navy */
+tl.to('#bg',{backgroundColor:'#0d1f35',duration:.8,ease:'power2.inOut'},34.0);
+tl.to('#cta',{opacity:1,duration:.3},34.2);
+tl.to('#ctah',{opacity:1,y:0,duration:.6,ease:'power3.out'},34.5);
+tl.to('#ctaurl',{opacity:1,y:0,duration:.5,ease:'power2.out'},35.4);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['callcards-persona-a-priya']=tl;
+</script>
+</div>
+</body>
+</html>

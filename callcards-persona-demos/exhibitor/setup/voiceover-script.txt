@@ -1,0 +1,11 @@
+CallCards Exhibitor — Part A: Setup
+Get Started -> onboarding -> Start Booth (no login). Cream -> ends green.
+Duration: ~16s | Format: 16:9 | Style: green kinetic typography + UI motion mockups
+
+[0:00-0:04] Expo day. Your booth. Just you and a laptop.
+
+[0:04-0:09] Open any browser. Type call dot cards. Get started.
+
+[0:09-0:13] A few details about you.
+
+[0:13-0:16] Tap Start Booth. You're live.

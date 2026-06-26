@@ -1,0 +1,10 @@
+{
+  "name": "exh-payoff",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "hyperframes dev",
+    "check": "hyperframes lint",
+    "render": "hyperframes render",
+    "tts": "bash ../../tts.sh ."
+  }
+}

@@ -1,0 +1,18 @@
+CallCards — Persona A: Priya, the Booth Operator
+Product flow demo: scan -> form -> live multi-device sync -> offline
+Duration: ~39s | Format: 16:9 (1920x1080) | Style: green kinetic typography + UI motion mockups
+Persona resonance: capability + reliability — "Any device. Offline. Yours."
+
+[0:00-0:04] It's expo day. Visitors arriving in waves. And you're still writing names down on paper.
+
+[0:04-0:06] What if your booth just captured them for you?
+
+[0:06-0:14] A visitor scans your QR code. Your booth form opens right in their browser. No app to download. Nothing to install.
+
+[0:14-0:20] Six fields. They type. They tap submit. Done.
+
+[0:20-0:28] And it lands instantly on every device at your booth. One shared list. Your whole team sees the same leads, live.
+
+[0:28-0:34] WiFi drops? The form doesn't care. It saves offline, and syncs the moment you're back on the network.
+
+[0:34-0:39] Any device. Offline. Yours. Start free at call dot cards.
