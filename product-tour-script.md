@@ -106,12 +106,12 @@ Dry, understated percussion — clean hi-hats, minimal bass. Think product launc
 
 ### Scene 8 | 1:02 – 1:10
 
-**Visual:** Dashboard. Cursor clicks "Export CSV." A small modal: "Premium — ₹5,000 per user per day of expo." Cursor clicks confirm. CSV downloads. File opens in Excel — rows of clean lead data visible.
+**Visual:** Dashboard. Cursor clicks "Export CSV." A small modal: "Expo Pass — ₹5,000 per user per day of expo." Cursor clicks confirm. CSV downloads. File opens in Excel — rows of clean lead data visible.
 
 **Narration:**
 "Capture is free. Always. When you want your catalog live and the spreadsheet after the show — ₹5,000 per user per day of expo. That's it. No subscription. No per-lead charge."
 
-**Text overlay:** `Free to capture. ₹5,000 for Premium.`
+**Text overlay:** `Free to capture. ₹5,000 for the Expo Pass.`
 
 **Notes for editor:** Emphasise "Always" with a slight pause before it. The CSV open in Excel is important — shows the output is familiar, not locked in a proprietary format.
 
@@ -125,7 +125,7 @@ Dry, understated percussion — clean hi-hats, minimal bass. Think product launc
 "Booth form. Badge scanner. Live dashboard. All your leads, ready the same day."
 
 **Text overlay:** `call.cards` — large, centred
-Below: `Free to capture. ₹5,000 for Premium.`
+Below: `Free to capture. ₹5,000 for the Expo Pass.`
 
 **Notes for editor:** This is the only moment with logo animation. Keep it under 1.5 seconds. No particle effects. No glow. Clean fade in.
 

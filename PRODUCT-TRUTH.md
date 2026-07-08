@@ -72,7 +72,7 @@ Each method below is a valid ad angle. 10 EDU ad variants should each attack one
 ### One QR Code = Everything
 A single QR covers:
 - Your digital business card
-- Your product catalog / brochure (**Premium** — see Pricing below; do not describe the catalog as free)
+- Your product catalog / brochure (**Expo Pass** — see Pricing below; do not describe the catalog as free)
 - Your lead capture form
 
 No printing required. No multiple links. One scan, everything accessible.
@@ -110,7 +110,7 @@ No printing required. No multiple links. One scan, everything accessible.
 
 ### Dashboard + Export
 - All leads from all devices sync to one dashboard
-- CSV export (**Premium**) for faster follow-up
+- CSV export (**Expo Pass**) for faster follow-up
 - Follow up while leads are still hot → higher conversion
 - Works with any CRM or outreach tool the exhibitor already uses
 
@@ -119,8 +119,8 @@ No printing required. No multiple links. One scan, everything accessible.
 ## Pricing (confirmed 2026-07-07)
 
 - **Free tier:** unlimited lead capture (booth form, badge scanner, booth QR) + the digital business card. Free forever — capture never costs anything.
-- **Premium — ₹5,000 per user per expo day** (early-bird rate against a ₹15,000 list/anchor price): everything in Free **plus the Digital Catalog + CSV export**, bundled together.
-- The Digital Catalog is a **paid Premium feature** — never describe it as free in any ad.
+- **Expo Pass — ₹5,000 per user per expo day** (early-bird rate against a ₹15,000 list/anchor price): everything in Free **plus the Digital Catalog + CSV export**, bundled together.
+- The Digital Catalog is a **paid Expo Pass feature** — never describe it as free in any ad.
 - There is **no "scan analytics" paid tier** — it never existed. Do not reference it.
 
 ---
