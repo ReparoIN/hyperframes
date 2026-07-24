@@ -66,7 +66,7 @@ INSERT INTO hooks (text, awareness_level) VALUES
 
 -- Problem Aware (10)
 INSERT INTO hooks (text, awareness_level) VALUES
-  ('Still giving out paper business cards in 2025?', 'problem_aware'),
+  ('Still giving out paper business cards in 2026?', 'problem_aware'),
   ('Paper cards get lost. Deals get lost with them.', 'problem_aware'),
   ('Your competitor switched to digital. You haven''t.', 'problem_aware'),
   ('Business cards end up in the bin. Digital cards end up in WhatsApp.', 'problem_aware'),
