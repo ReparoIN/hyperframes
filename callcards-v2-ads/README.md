@@ -43,3 +43,9 @@ Full quality: drop `--quality draft`.
 ### Environment change
 
 `kokoro-onnx` and `soundfile` were missing, so `hyperframes tts` failed. I installed them with `python -m pip install --user kokoro-onnx soundfile` (Python 3.13). The model downloaded to `~/.cache/hyperframes/tts/`.
+
+### Revision 2026-11-13 (founder-approved lines)
+- S2 (0:03): VO and on-screen text are now "Every day you wait, they remember you less."
+- S4 (0:11): VO is "It's not you. Paper makes you wait." On screen it's the same line, split "It's not you. / Paper makes you wait." (guess: the old on-screen "It gives nothing back." was dropped).
+- S5 (0:14): VO is "One QR on your table. They scan it. Their name and number are on your phone. Instantly." On screen it's "Their number. / On your phone. / Instantly." in 3 beats. The phone sequence moves about 1s earlier so the owner's phone lands on "on your phone".
+- `AD-SCRIPTS-V2-2026-11.md` was not edited here; another agent owns it.
