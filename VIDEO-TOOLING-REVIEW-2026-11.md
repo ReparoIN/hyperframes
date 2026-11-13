@@ -152,3 +152,74 @@ as indicative and check the vendor page before paying. **[U] = unverified / sing
 **Keep.** It is free, open source, actively maintained by HeyGen, built for agents, and matches
 how our product looks (HTML). Archive `demo video/` (Remotion) after mining its storyboards, so we run
 only one code toolchain. Don't buy a Team seat for Claude Motion.
+
+---
+
+## Addendum 2026-11-13: zero-filming options
+
+Scope: no camera at all. B-roll from AI or stock, real phone screen recordings, HyperFrames for text/UI, local or API voice.
+Same rule as above: **[U] = unverified / single weak source**. Most prices come from affiliate or competitor blogs.
+
+**Higgsfield: a reseller and front-end, not its own video model.** It bundles third-party models (Seedance 2.5 by
+default, plus Seedance 2.0, Kling 3.0, Veo 3.1, Grok Video, its own "Soul" image models, GPT Image 2.6) behind one
+credit wallet, plus a "Marketing Studio" for UGC/product ads with stock AI presenters.
+- Plans (Blotato, checked 2026-10-30, competitor source): Starter $19/270 credits (no full Seedance), Plus $59 ($47 annual)/1,200,
+  Ultra $129/3,000. Credits don't roll over. Kling 3.0 720p ≈ 7 credits per 5s clip; Seedance 2.5 1080p ≈ 80 credits per 5s [U].
+  A separate pay-as-you-go **API** has its own $ balance ($5 minimum, Kling 3.0 from ~$0.084/s) [U, figures conflict].
+- **Agent skills (`higgsfield-ai/skills`) are real and official.** They drive the `higgsfield` CLI (`higgsfield auth login`,
+  device flow, no API key). Plan credits are spent at standard rates. Skills include generate (image/video/audio/3D, Marketing Studio,
+  "Virality Predictor"), soul-id, product-photoshoot, brandkit, faceless-video/video-explainer, youtube-thumbnail and websites.
+  **No hard spend cap:** the skill tells the agent to "prefer the quality default" (expensive Seedance 2.5) and not to
+  pre-estimate cost. The help centre says any limit is a prompt instruction only. If used, set the model to Kling 3.0 yourself and check `higgsfield account` balance.
+- Indian expo B-roll: plausible for **wide or blurred crowds, stall aisles, hands with a visiting-card diary**. Close-up faces read
+  "AI" more often on Seedance (Reddit, via aliteq.com [U]). **No review tests Indian crowd scenes.** On-screen text: reviews disagree
+  on Kling vs Seedance, so the rule from section 4 stands: keep all text and UI in HyperFrames.
+- Verdict: **convenient wrapper, not needed.** The same Kling/Seedance models are cheaper per clip through fal.ai or a direct API with
+  a hard prepaid balance. Fine as a one-month Starter trial if the founder prefers a UI. Don't use Marketing Studio avatars (no Indian presenters confirmed).
+
+**Kimi K3: not a video tool.** It exists. It is Moonshot AI's open-weight **LLM**, released 2026-07-16: ~2.8T params, 1M context,
+vision *input*, ~$3/$15 per MTok (https://venturebeat.com/technology/chinas-moonshot-ai-releases-kimi-k3-the-largest-open-source-model-ever-rivaling-top-u-s-systems,
+https://en.wikipedia.org/wiki/Kimi_(AI)). It cannot generate video or voice. At most it could write scripts, which Claude already does. **Irrelevant to this pipeline.**
+
+**`superpowers@ai-video-generation` (skills.sh):** treat as **suspect**. The same 86-skill "superpowers" bundle is mirrored under many
+unrelated orgs (101-skills, magentosh, skills-shell, styleof...). Counts disagree wildly for the same skill (10 vs 194K vs 1M).
+It is a thin wrapper that routes generation through the third-party **inference.sh** CLI. Socket flags one alert (gptSecurity).
+Nothing it offers is beyond calling fal/Kling directly. Don't install.
+
+**Other B-roll and voice (Nov 2026, per second of output):**
+- fal.ai: Kling 3.0 Std ~$0.084/s (no audio), Pro ~$0.112/s; Veo 3.1 Fast ~$0.10/s, Std $0.20–0.40/s; Seedance 2.0 Fast ~$0.24/s,
+  2.5 ~$0.47/s (720p); Hailuo 2.3 Pro ~$0.49 per clip [U, old] (https://www.teamday.ai/blog/fal-ai-pricing-2026, https://www.genrates.com/).
+  **Veo reportedly being removed from fal's catalogue, deprecation 2026-11-17 [U].** Use Gemini API/Vertex for Veo.
+- Stock: Pexels "india exhibition" has **0 clearly Indian trade-fair clips**, only two generic trade-show timelapses (location unknown).
+  Pixabay is likely similar [U, not checked]. Storyblocks (~$30/mo unlimited) and Envato (~$17/mo) [U, prices from memory] have more
+  generic "trade show" footage, but Indian-specific clips are rare. Stock is good for generic hall timelapses, not for Indian specifics.
+- Voice: **Sarvam Bulbul** (Indian company, Indian voices) at ₹3 per 1K chars (V3) or ₹2 per 1K (V4 Flash, launched Nov 2026)
+  (https://www.sarvam.ai/api-pricing). Which voices are good **Indian-English** is unverified. ElevenLabs Starter ~$6/mo, 30K credits; v3 ≈1 credit/char [U].
+  Azure en-IN neural ~$15/M chars (section 5). Kokoro (current, local, free) has **no en-IN voice** that I know of [U, check `VOICES.md`].
+
+| Tool | Use for us | Cost | API / agent-friendly | Verdict |
+|---|---|---|---|---|
+| Kling 3.0 via fal.ai | Text-free B-roll: crowds, stalls, card diary | ~$0.42 per 5s clip | REST API, prepaid cap | **Use** (default B-roll) |
+| Veo 3.1 Fast (Gemini API) | B-roll when Kling looks off | ~$0.50–1 per 5s | API | Backup |
+| Seedance 2.5 | Most realistic human motion | ~$1.20–2.40 per 5s | API (fal/BytePlus) | Only for hero shots |
+| Higgsfield | Same models, one UI + official skills | $19–59/mo, credits expire | CLI + skills, no spend cap | Optional 1-month trial |
+| Kimi K3 | — (LLM) | — | — | Irrelevant |
+| superpowers ai-video-gen | — | — | Via inference.sh | Skip (suspect) |
+| Pexels / Pixabay | Generic hall timelapses | Free | Pexels API | Use for filler |
+| Storyblocks / Envato | Bulk generic stock | ~$17–30/mo [U] | Web | Skip unless volume grows |
+| Sarvam Bulbul | Indian-voice VO | ~₹3 per 1K chars | REST API | **A/B test** |
+| ElevenLabs | Expressive VO | ~$6/mo | API | A/B test |
+| Azure en-IN / Kokoro | Current or cheap VO | ~$15/M chars / free | API / local | Baseline in the A/B |
+
+**Recommended zero-filming stack**
+1. **Phone screen recordings** of call.cards (scan → card → lead) as the core of every ad. This is the product, and real UI is the proof.
+2. **HyperFrames** for all text, captions, UI callouts and the compositing. Unchanged.
+3. **Kling 3.0 via fal.ai** for 1–3 text-free B-roll inserts per ad. Generate a still first (cheap) and animate the one you like (image-to-video).
+   Prompt for wide, shallow-depth-of-field, no legible signage. Put a $15 prepaid cap on the account.
+4. **Voice:** one 20-minute blind A/B on the same hook: Kokoro (current) vs Sarvam Bulbul vs Azure en-IN. Keep the winner, which is probably Sarvam or Azure for an Indian accent.
+5. Not filming, but worth knowing: IITF at Bharat Mandapam usually runs ~14–27 Nov [U for 2026]. One visit with a phone yields real Indian expo
+   B-roll that AI can't match. That's a choice for the founder, not part of this stack.
+
+**Rough cost, first 4 ads (15–30s):** ~10 B-roll clips needed, assume 2× rerolls = 20 × 5s on Kling ≈ **$8–9**, plus ~10 stills ≈ $1.
+VO ≈ 4 × 500 chars: Sarvam < ₹10, Azure free tier likely covers it. Stock: $0. **Total ≈ $10–15 (₹900–1,300).** With a Higgsfield
+Starter month instead: $19. Time, not money, is the real cost: ~1 session per ad once the B-roll prompts are templated.

@@ -1,6 +1,6 @@
 # QR Villain (faceless, first-person VO)
 
-Date: 2026-11-13. Format: 9:16, **faceless**: a first-person voiceover ("I go to a lot of expos…") over expo B-roll, stall photos and screen recordings. No presenter or founder on camera. Source: the founder's own draft (kept, tightened). The voice can be the founder's, recorded off camera.
+Date: 2026-11-13. Format: 9:16, **faceless, zero filming**: a first-person voiceover ("I go to a lot of expos…") over the founder's existing expo photos, stock footage, motion graphics and screen recordings. Nothing needs a camera. No presenter or founder on camera. Source: the founder's own draft (kept, tightened). The voice can be the founder's, recorded off camera.
 Product truth checked against `expo` `release/v2` `PRODUCT-AS-BUILT.md` s1-3 and 3.10. Closing frame from `rishv2/notes/insights/2026-11-13-callcards-booth-owner-follow-up-first.md` and the v2 messaging foundation (`cc-mark/strategy/marketing/messaging-foundation-2026-11.md`, founder picks 2026-11-13): core line "Every day you wait, they remember you less.", 3 words "Leads ready instantly.", paper line "Still on paper? Take a photo. CallCards types it in." The villain here is the QR pile; the close is the delay. Never claim the visitor went with another stall.
 
 Rules for every cut: CallCards is free. No price, pass, ads, sponsors or future plans. No load-speed numbers. **We don't sell follow-up:** CallCards makes the leads ready instantly; the owner follows up their own way. Never say or imply CallCards follows up, sends messages or nurtures leads. Brand "CallCards", URL call.cards.
@@ -9,22 +9,22 @@ Rules for every cut: CallCards is free. No price, pass, ads, sponsors or future 
 
 ## 1. Main version (about 70 s)
 
-Shot key: **B** = B-roll or still photo from a real expo (no clear faces). **H** = hands-only shot at a desk. **S** = screen recording on a phone. **T** = text card.
+Shot key: **P** = an expo photo the founder already has (Ken Burns move; blur brand names and clear faces). **ST** = stock footage (search terms given). **MG** = motion graphics. **S** = screen recording on a phone. **T** = text card. Where no founder photo fits, use the MG or ST fallback named in the row. No hands-only or B-roll shoot.
 
 | Time | Voiceover (first person) | What we see | On-screen text |
 |---|---|---|---|
-| 0:00-0:04 | "I go to a lot of expos. And every stall looks like this." | B: walking POV down an aisle, then hard cut on "this" to a stall wall with 4-6 QR codes. | Every stall. Five QR codes. |
-| 0:04-0:11 | "One QR for Instagram. One for Facebook. One for the website. One for WhatsApp. And the catalog? On Google Drive." | B: slow push across the QRs. A label pops on each one as it is named. | Instagram / Facebook / Website / WhatsApp / Catalog (Drive) |
-| 0:11-0:14 | "Do you know what's common in all of them?" *(pause)* | B: still photo of one QR-crowded standee, slow zoom. Room tone only. | ? |
-| 0:14-0:20 | "They take a long time to load. Some don't even open on the crowded expo network." | B: phone in hand in the hall, spinner on screen, then a "can't connect" page. | Still loading... |
+| 0:00-0:04 | "I go to a lot of expos. And every stall looks like this." | ST: walking POV down a busy expo aisle (search: "trade fair aisle walking POV", "Indian exhibition hall crowd vertical"), then hard cut on "this" to P: a stall wall with 4-6 QR codes (fallback MG: illustrated standee with 5 QRs). | Every stall. Five QR codes. |
+| 0:04-0:11 | "One QR for Instagram. One for Facebook. One for the website. One for WhatsApp. And the catalog? On Google Drive." | P (or MG): slow push across the QRs. An MG label pops on each one as it is named. | Instagram / Facebook / Website / WhatsApp / Catalog (Drive) |
+| 0:11-0:14 | "Do you know what's common in all of them?" *(pause)* | P (or MG): still of one QR-crowded standee, slow zoom. Stock hall room tone only (search: "exhibition hall ambience"). | ? |
+| 0:14-0:20 | "They take a long time to load. Some don't even open on the crowded expo network." | MG phone frame over blurred ST of a crowded hall (search: "crowded trade show hall"); S inside the frame: spinner, then a "can't connect" page (record with throttled or no network). | Still loading... |
 | 0:20-0:24 | "And the minute I clear my tabs, they're all gone." | S: thumb swipes away five open tabs. | All gone. |
-| 0:24-0:27 | "So I thought, let me fix this myself." | T: black frame, the line fades in, then the CallCards tent card on a table. | - |
+| 0:24-0:27 | "So I thought, let me fix this myself." | T: black frame, the line fades in, then MG: the CallCards tent card (render of the real PDF) drops onto a table. | - |
 | 0:27-0:33 | "This is CallCards. One QR code. It loads fast, even on a crowded expo network." | S: phone scans one CallCards QR, the card opens. | One QR code. |
 | 0:33-0:40 | "Your business card, with all your links, your catalog, and a form where visitors leave their details." | S: scroll the card: contact, WhatsApp and website links, tap View Catalog, then the share-back form. | Card. Links. Catalog. Visitor form. |
 | 0:40-0:44 | "And they can save your contact in one tap." | S: visitor taps save contact; your contact lands in their phone's contacts. | Save contact. One tap. |
-| 0:44-0:53 | "Still on paper? Take a photo. CallCards types it in." | H + S: a filled, printed CallCards visitor form on the desk, a phone photographs it, rows appear, one checked against its crop, Save. | Still on paper? Take a photo. CallCards types it in. |
-| 0:53-0:56 | "Business cards too. Just take a photo." | H + S: card scanner tab reads a business card into Quick Add. | - |
-| 0:56-1:05 | "Because the most important thing after an expo is how fast you follow up. Your visitor met eight stalls like yours. Every day you wait, they remember you less." | B: a visitor's hand holding a stack of brochures and cards, then a calendar flip (motion graphic). | They met 8 stalls like yours. Every day you wait, they remember you less. |
+| 0:44-0:53 | "Still on paper? Take a photo. CallCards types it in." | MG: a filled CallCards visitor form (render of the real PDF, fake handwriting) slides into a phone frame. S: Digitise Visitor Forms reads it, rows appear, one checked against its crop, Save. | Still on paper? Take a photo. CallCards types it in. |
+| 0:53-0:56 | "Business cards too. Just take a photo." | S: card scanner tab reads a business card into Quick Add. | - |
+| 0:56-1:05 | "Because the most important thing after an expo is how fast you follow up. Your visitor met eight stalls like yours. Every day you wait, they remember you less." | ST: a visitor carrying a stack of brochures at an expo (search: "trade fair visitor holding brochures", "exhibition visitor bag of brochures"), then MG calendar flip. | They met 8 stalls like yours. Every day you wait, they remember you less. |
 | 1:05-1:12 | "So don't let paper make you wait. With CallCards, your leads are ready instantly. It's free. call.cards." | S: owner's list full of the day's contacts, then end card. | **Leads ready instantly.** **call.cards** · Free. Small line: Works offline after the first load. |
 
 Spoken words: about 170. At a calm 150-155 words a minute that is about 68-70 s; let the pauses take the rest.
@@ -33,9 +33,10 @@ Spoken words: about 170. At a calm 150-155 words a minute that is about 68-70 s;
 
 | Draft line | Script line | Why |
 |---|---|---|
-| Founder to camera | Faceless: first-person VO over B-roll, stall photos, hands and screen recordings | Founder decision 2026-11-13: no on-camera or selfie video for now. The story stays first person; the face goes. |
+| Founder to camera | Faceless: first-person VO over the founder's existing expo photos, stock footage, motion graphics and screen recordings | Founder decision 2026-11-13: no on-camera or selfie video for now, and no new filming at all (no expo visit, no hands-only desk shots). The story stays first person; the face and the camera go. |
 | "your lead form" | "a form where visitors leave their details" | "Lead form" is our word. The visitor sees a share-back form on the card (s3.4). Plain words, same meaning. |
 | "scan to digitize your paper leads" (and the earlier rewrite "Print our visitor form. After the expo, take a photo. CallCards reads it, you check it, and save.") | "Still on paper? Take a photo. CallCards types it in." | Founder pick 2026-11-13: the shared paper line used in every ad and the VSL. Shorter, Grade 5. The claim stays true only if the **visual** shows what the product reads: a printed CallCards visitor form (Profile, Print Visitor Forms, 3 per A4 page) or a visiting card (next row), never a diary page or loose paper (s3.5, s3.10). The review step and "needs signal and sign-in" moved out of the line; shoot the recording online and signed in. "Digitise" stays dropped: owners don't use that word. |
+| 30s cut: "Your visitor met eight stalls..." | "Because your visitor met eight stalls..." | Cohesion fix 2026-11-13: the jump from the paper line to the visitor had no link. "Because" ties it back: paper is slow, and slow matters because they met eight stalls. |
 | (not in draft) | "Business cards too. Just take a photo." | True (card scanner OCR to Quick Add, s3.5/3.10) and it is the paper most stalls actually collect. Cut it if time is tight. |
 | "lost the minute I clear my tabs" (problem only) | Added the answer: "they can save your contact in one tap" | Closes the loop the draft opened. An earlier rewrite said "your card stays saved in their CallCards list, close the tab, it's still there"; the v2 foundation bans claiming our card survives the visitor clearing their browser, so the line is now the one-tap save. |
 | "Some don't even open in the crowded expo network" (said about CallCards by implication) | CallCards line is only "loads fast, even on a crowded expo network" | No speed number until measured. "Works offline" appears only as a small subtitle, and only "after the first load" (s4: a first visit with no signal loads nothing). |
@@ -52,11 +53,11 @@ This is **Ad 6** in `AD-SCRIPTS-V2-2026-11.md`.
 
 | Time | Voiceover (first person) | What we see | On-screen text |
 |---|---|---|---|
-| 0:00-0:06 | "Every expo stall I visit has five QR codes. Instagram, Facebook, website, WhatsApp, catalog." | B: QR wall, labels pop. | Five QR codes. |
-| 0:06-0:11 | "They're slow, some don't even open, and when I clear my tabs, they're gone." | B: spinner. S: tabs swiped away. | Still loading... |
+| 0:00-0:06 | "Every expo stall I visit has five QR codes. Instagram, Facebook, website, WhatsApp, catalog." | P (or MG): QR wall, MG labels pop. | Five QR codes. |
+| 0:06-0:11 | "They're slow, some don't even open, and when I clear my tabs, they're gone." | S in MG phone frame: spinner. S: tabs swiped away. | Still loading... |
 | 0:11-0:18 | "So I made CallCards. One QR. Your card, links, catalog and a form for visitors. Loads fast, even on a crowded expo network." | S: one scan opens the card, scroll to catalog and form. | One QR code. |
-| 0:18-0:22 | "Still on paper? Take a photo. CallCards types it in." | H + S: printed CallCards visitor form photographed, rows fill in. | Still on paper? Take a photo. CallCards types it in. |
-| 0:22-0:30 | "Your visitor met eight stalls like yours. Every day you wait, they remember you less. With CallCards, your leads are ready instantly. Free, at call.cards." | B: visitor's hand with a stack of brochures, then end card. | Every day you wait, they remember you less. **Leads ready instantly.** **call.cards** · Free |
+| 0:18-0:22 | "Still on paper? Take a photo. CallCards types it in." | MG form into phone frame, then S: rows fill in. | Still on paper? Take a photo. CallCards types it in. |
+| 0:22-0:30 | "Because your visitor met eight stalls like yours. Every day you wait, they remember you less. With CallCards, your leads are ready instantly. Free, at call dot cards." | ST: visitor with a stack of brochures (as main version), then end card. | Every day you wait, they remember you less. **Leads ready instantly.** **call.cards** · Free |
 
 ---
 
@@ -64,8 +65,8 @@ This is **Ad 6** in `AD-SCRIPTS-V2-2026-11.md`.
 
 | Time | Voiceover (first person) | What we see | On-screen text |
 |---|---|---|---|
-| 0:00-0:05 | "Every stall at every expo: one QR for Instagram, one for Facebook, one for WhatsApp..." | B: QR wall, fast labels. | Five QR codes. |
-| 0:05-0:09 | "...and on the expo network, some don't even open." | B: spinner. | Still loading... |
+| 0:00-0:05 | "Every stall at every expo: one QR for Instagram, one for Facebook, one for WhatsApp..." | P (or MG): QR wall, fast MG labels. | Five QR codes. |
+| 0:05-0:09 | "...and on the expo network, some don't even open." | S in MG phone frame: spinner. | Still loading... |
 | 0:09-0:15 | "So I made one QR for all of it. CallCards. Free, at call.cards." | S: one scan opens the card, then end card. | **Leads ready instantly.** **call.cards** |
 
 ---
@@ -82,23 +83,20 @@ Default opening (used above): **"I go to a lot of expos. And every stall looks l
 
 ## 5. Shot list
 
-No shot needs the founder on camera. People appear only as hands or as crowd B-roll with no clear faces.
+**Zero filming.** No shot needs a camera, an expo visit or the founder on camera. Every visual is a founder photo that already exists, stock footage, motion graphics or a screen recording.
 
-### Needs a real expo (one visit, about 45 min of shooting)
-- Walking POV down an aisle, vertical (for the opening line).
-- Stall fronts and standees with 4 or more QR codes side by side. Get 5-6 different stalls, as video and as stills. Shoot wide, then a slow push-in, vertical. Avoid showing brand names and faces clearly, or get permission.
-- A phone in hand on the hall floor, scanning a stall QR, with the spinner or "can't connect" page on screen. Real crowd noise behind.
-- A visitor's hand holding a stack of brochures and cards (for the "8 stalls" line).
-- Room tone: 30 s of hall noise for under the B-roll.
+### Founder's existing expo photos (pick from what he has)
+- Stall fronts and standees with 4 or more QR codes side by side. Use as stills with a slow Ken Burns push. Blur brand names and clear faces.
+- If none show a QR wall: build it in MG (illustrated standee with 5 labelled QRs). Do not go to an expo to get it.
 
-### Desk shots (hands only)
-- Printed CallCards visitor form, filled by hand (fake data), lying on the desk, being photographed.
-- A business card on the desk being photographed.
-- Optional: a diary with stapled cards, for the "still on paper" line.
-- CallCards tent card on a table (for the "fix this myself" turn).
+### Stock footage (vertical, no visible brand names)
+- Opening aisle: "trade fair aisle walking POV", "Indian exhibition hall crowd vertical", "Pragati Maidan expo crowd".
+- Crowded hall behind the spinner phone: "crowded trade show hall", blurred.
+- "8 stalls" line: "trade fair visitor holding brochures", "exhibition visitor bag of brochures".
+- Room tone: "exhibition hall ambience" (30 s, under the B-roll).
 
 ### Voiceover
-- Record all VO lines in one quiet room, phone or USB mic close to the mouth. One take per row, plus one full run-through.
+- Record all VO lines in one quiet room, phone or USB mic close to the mouth. One take per row, plus one full run-through. (Audio only; this is not filming.)
 
 ### Screen recordings (phone, 9:16, use demo data only)
 1. One CallCards QR scanned, card opens (record on the second phone from the moment of scan).
@@ -107,13 +105,17 @@ No shot needs the founder on camera. People appear only as hands or as crowd B-r
 4. The share-back form, a visitor fills name and number, submits.
 5. The visitor taps save contact on the card; the contact lands in their phone.
 6. Five browser tabs (Instagram, Facebook, website, WhatsApp, Drive) swiped closed.
-7. Digitise Visitor Forms: photo of the filled form, rows extracted, one lead checked against its crop, Save.
+7. Digitise Visitor Forms: photo of the filled form, rows extracted, one lead checked against its crop, Save. (The in-app camera view of a printed form is a screen recording, not a shoot.)
 8. Card scanner tab: business card photo fills Quick Add.
 9. The owner's list, full of the day's contacts (for the closing line).
+10. A generic page stuck on a spinner, then "can't connect" (throttle or cut the network while recording).
 Turn on Do Not Disturb and hide the status bar clock, or set it to a plausible evening time for item 9.
 
 ### Motion graphics
 - QR labels popping (Instagram / Facebook / Website / WhatsApp / Catalog).
+- Fallback QR wall / standee, if no founder photo fits.
+- Phone frame to hold the screen recordings over stock.
+- CallCards tent card and filled visitor form, rendered from the real PDFs (never photographed).
 - Text card for "So I thought, let me fix this myself."
 - Calendar flip for "Every day you wait".
 - End card: "Leads ready instantly." / call.cards / Free / small subtitle.
