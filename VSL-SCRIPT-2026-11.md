@@ -1,17 +1,21 @@
-# CallCards VSL Script (Nov 2026)
+# CallCards VSL Script (Nov 2026, v2 frame)
 
-**Built from:** `cc-mark/strategy/marketing/messaging-foundation-2026-11.md` (buyer, story order, swap, objections, language bank, banned claims). Product facts are checked against `worktrees/release-v2/PRODUCT-AS-BUILT.md`.
+**Built from:** `cc-mark/strategy/marketing/messaging-foundation-2026-11.md` (v2, 2026-11-13: core line, 3 pains, story order, objections, language bank, banned claims). Product facts are checked against `worktrees/release-v2/PRODUCT-AS-BUILT.md`.
 
 **Buyer:** the stall owner, the owner or marketing person at an Indian SME who runs their own stall at B2B expos.
-**Awareness:** mostly unaware or problem-aware, so we open on the pain (the Monday pile), not on the product.
-**Length:** about 590 words of voiceover. At 130–140 wpm with pauses and the demo beats, that is **about 4:30**.
+**Awareness:** mostly unaware or problem-aware, so we open on the evening after the hall, not on the product.
+**Spine:** the delay. **"Every day you wait, they remember you less."** The villain is the wait, never a rival. We never say a visitor bought from another stall.
+**Villain section:** the pile of QR codes. **Bridge:** "Still on paper? Take a photo. CallCards types it in." **3 words:** "Same day follow-up."
+**Length:** about 560 words of voiceover. At 130–140 wpm with pauses and the demo beats, that is **about 4:15**.
 **Voice:** one calm Indian English speaker, ideally the founder on camera or a real stall owner. No hype, no American sales tone. Grade 5–6 words. One idea per sentence.
 **Say "call dot cards" in voiceover. Write "call.cards" on screen.**
 
 **Rules this script keeps:**
 - Free is the offer. No price, pass, premium, upgrade, ads, sponsors or future plan.
-- No stats, no testimonials and no outcome numbers. Missing proof is marked **[PROOF SLOT: …]**.
-- No badge scanner, no team devices syncing, no "every visitor", no "works fully offline for the visitor", no "15 seconds", no AI, no automatic follow-up.
+- No stats, no testimonials and no outcome numbers. "8 stalls like yours" is a scene, not a stat. Missing proof is marked **[PROOF SLOT: …]**.
+- Dropped from v1: "your catalog for their number", "the swap", "no signal" as a pain, the airplane-mode proof, "call them Monday".
+- "Works offline after the first load" appears only as an on-screen subtitle, never in the voiceover. Speed has no numbers: "loads fast, even on a crowded expo network".
+- No badge scanner, no team devices syncing, no "every visitor", no "works offline for the visitor", no "our card survives a cleared browser", no AI, no automatic follow-up.
 - Words to avoid: leads, CRM, platform, offline-first, seamless, automatically, real-time, solution, forever.
 
 ---
@@ -20,16 +24,17 @@
 
 | # | Time | Section | Purpose |
 |---|---|---|---|
-| 1 | 0:00–0:25 | **The moment: the Monday pile** | Open on a scene they have lived. Visiting cards on a desk the day after the expo. No product yet. |
-| 2 | 0:25–0:45 | **The cost** | Name what the stall cost them and why the people in that pile were the whole point. |
-| 3 | 0:45–1:30 | **Not your fault** | Blame the tool. Paper, website QRs and Google Forms only go one way, and they fail when the hall has no signal (observed at an expo in Coimbatore). |
-| 4 | 1:30–2:20 | **The swap** | Show the mechanism in one take: scan, catalog opens, visitor fills name and number, it shows up on your phone. Be honest: they have to fill the form. Booth Mode is the backup. |
-| 5 | 2:20–3:00 | **Proof: airplane mode** | The hardest condition, shown live. Add a contact with no network; it saves. Handle "their phone has no signal" with the Offline QR. |
-| 6 | 3:00–3:20 | **Monday, fixed** | Notes, tags (Demo / Quote / Partner), star, search, Excel file. Pain 4 (no context) is closed. |
-| 7 | 3:20–4:05 | **Offer + "what's the catch?"** | Free, export included, 2 minutes. Answer the catch honestly, then the easy objections (no app, no scanner, data is yours). |
-| 8 | 4:05–4:30 | **One CTA** | Make your free QR at call.cards. Test it in airplane mode before the next expo. |
+| 1 | 0:00–0:20 | **The moment: the evening after the hall** | A scene they have lived: day 2 is over, a diary of cards, nothing in the phone. Land the core line. |
+| 2 | 0:20–0:45 | **The wait** | They met 5–10 stalls like yours. Every day you wait, they remember you less. What the stall cost, and why these people were the point. |
+| 3 | 0:45–1:05 | **Not your fault: paper makes you wait** | Someone has to type the cards. That takes days. Blame the paper, never the owner. |
+| 4 | 1:05–1:45 | **The villain: the QR pile** | Five QRs on the table. Slow on a crowded network. Gone when they clear their tabs. And none of them puts their number on your phone. |
+| 5 | 1:45–2:30 | **One QR** | Card, links, catalog, form in one scan. Honest: they must fill the form. Booth Mode is the backup. |
+| 6 | 2:30–2:50 | **Bridge: paper too** | "Still on paper? Take a photo. CallCards types it in." Paper visitors join the same list, the same day. |
+| 7 | 2:50–3:15 | **Follow up first** | The evening proof: in the car, note, tag, star, search, call. Same day follow-up. |
+| 8 | 3:15–3:55 | **Offer + "what's the catch?"** | Free, export included, 2 minutes. Answer the catch, then the easy objections (no app, no scanner, data is yours). |
+| 9 | 3:55–4:15 | **One CTA** | Next expo, follow up the same day. Make your free QR at call.cards. |
 
-Why this order: show that it works **before** saying "free", so free reads as a bonus, not a warning sign. We have no customer numbers yet, so the airplane-mode demo is the main proof.
+Why this order: the delay is the spine, so it opens the video and closes it. The QR pile is the villain because the owner already uses it; paper is the bridge that catches everyone the QR doesn't. Show that it works **before** saying "free", so free reads as a bonus, not a warning sign. The proof is the evening follow-up, not the hall.
 
 ---
 
@@ -37,113 +42,116 @@ Why this order: show that it works **before** saying "free", so free reads as a 
 
 | Time | Visual / B-roll | On-screen text | Voiceover |
 |---|---|---|---|
-| **0:00** | Tight shot. Office desk, morning light. A hand drops a thick stack of visiting cards, crumpled visitor forms and a brochure with numbers scribbled on the back. Sound: the thud of the stack. | **Monday.** | Monday morning. The expo ended yesterday. And this is what you brought back. |
-| 0:07 | Slow push-in on the pile. Hand flips one card over: a number in pen, no name. Another card has nothing written on it. | | A stack of visiting cards. Some forms. A few numbers written on the back of a brochure. |
-| 0:14 | Owner (face out of frame or real person) sits back, looks at the laptop with an empty Excel sheet open. | "Who will type all this?" | You tell yourself, "I'll call them next week." But who will type all this? And which one wanted the quotation? |
-| **0:25** | Quick cuts: stall setup, standee going up, brochures being unboxed, owner standing at the stall at day's end, tired. **[EXPO FLOOR]** | You paid for the stall. | Think about what that stall cost you. The rent. The travel. The printing. Three days on your feet. |
-| 0:35 | Back to the pile on the desk. | These were the reason. | You paid for all of it for one reason: these people. If you don't call them, the expo didn't pay you back. |
-| **0:45** | Black card, then text. | **Not your fault.** | This is not your fault. The problem is the tool. |
-| 0:50 | At a stall: owner hands a brochure to a visitor. Visitor nods, says something, walks into the crowd. Camera stays on the owner's empty hand. **[EXPO FLOOR]** | Your catalog: in their bag. Their number: nowhere. | A visiting card only goes one way. You give your brochure. They say, "Send me the details, sir." And they walk away. Your catalog is in their bag. Their number is not in your phone. |
-| 1:05 | Phone screen: a stall's QR opens a company website. Nothing else happens. | QR → website → nothing back | Some stalls put a QR that goes to their website. Same thing. The visitor takes. Nothing comes back. |
-| 1:12 | Phone screen: a Google Form with a spinning loader. Status bar shows no signal. Visitor glances at it, shrugs, leaves. | No signal. | Some use a Google Form. Then the hall has no signal. The form keeps spinning. The visitor says, "I'll come back later." They don't. |
-| 1:22 | Real footage or a photo of a crowded basement hall, phone status bar showing "No service". **[EXPO FLOOR]** [PROOF SLOT: footage or photo of a no-signal hall, ideally the AVM Expo Coimbatore basement hall, with a phone showing "No service"] | Basement hall. No mobile data. | At one expo in Coimbatore, a full hall was in a basement. No mobile data at all. "Network is not coming." |
-| **1:30** | Clean cut. CallCards tent card on a stall table, one QR. | **Your catalog for their number.** | So here is a better trade. Your catalog for their number. |
-| 1:36 | Over-the-shoulder: a visitor scans the tent card with the normal phone camera. **[EXPO FLOOR]** [PROOF SLOT: real visitor at a real stall scanning the tent card, one take, no cuts] | No app. Just the camera. | You put one QR on your table. A visitor scans it with their normal phone camera. Nothing to install. |
-| 1:45 | Screen recording on the visitor's phone (phone online): the card opens fast, they tap **View Catalog**, swipe two pages, tap save contact. | They keep your card + catalog. | Your card opens on their phone, with your catalog. They can save your contact and keep your catalog. |
-| 1:54 | Screen recording: the share-back form opens. Name, phone, company. Thumb types. Tap send. | They fill it once. | Then a small form opens. Name, phone, company. They fill it and tap send. |
-| 2:02 | Split screen: visitor's phone sends, owner's phone shows the new contact in the Cards list. | You get their number. | And on your phone, their name and number are there. Ready to call. |
-| 2:08 | Owner smiles, puts phone down, turns to the next visitor. | **Swap. Save. Call.** | They got something worth keeping. You got their number. That's the swap. |
-| 2:13 | Screen recording: owner opens Booth Mode and types a visitor's details on their own phone. | Won't scan? Type it in. | If someone doesn't want to scan, no problem. Open Booth Mode and type their details on your phone. |
-| **2:20** | Founder or presenter on camera, phone held to the lens. | **No signal. Watch.** | Now the hard part. No signal. Let me show you. |
-| 2:25 | Unbroken screen recording (or phone held to camera): swipe down, turn on **airplane mode**. Status bar shows the plane icon. Open CallCards. Add a contact (Booth Mode or Quick Add). Tap save. It appears in the list. | Airplane mode ON. | I'm turning on airplane mode. No network at all. Now I add a contact. Save. It's on my phone. |
-| 2:38 | Turn airplane mode off. Show the contact still there; cut to the laptop signed in to the same account showing the same contact. | Signal back → it sends. | When signal comes back, it sends. Just open the app once with signal before you leave for the hall. That's all. |
-| 2:48 | My QR screen. Tap the **Offline QR** toggle. Visitor's phone (no signal) scans it and gets the "save contact" screen. Owner then types the visitor into Booth Mode. | Their phone has no signal? Offline QR. | And if the visitor's phone has no signal? Show your Offline QR. It puts your contact on their phone with no internet. Then take their details in Booth Mode. |
-| **3:00** | Screen recording at the stall: add a note "wants quote for 200 units", tap tag **Quote**, tap the star. | Note. Tag. Star. | Now Monday is different. At the stall, add a quick note. Tag them: Demo, Quote, Partner. Star the serious ones. |
-| 3:09 | Back at the Monday desk. Paper pile is gone. Owner searches "quote" and gets a short list, then taps call. | Know who to call first. | On Monday, search. You know who to call first. |
-| 3:14 | Screen recording: Download data, tap download, file opens in Excel. Airplane mode icon visible in the status bar. | Excel file. One tap. Even offline. | Need it in Excel? One tap. Even with no signal. |
-| **3:20** | Presenter on camera, plain background. | **Free.** | Now, what does it cost? Nothing. CallCards is free. |
-| 3:25 | Presenter, same shot. | What's the catch? | I know. Free makes you ask, "What's the catch?" Here's the honest answer. |
-| 3:31 | Text cards appear one by one, in sync. | Nothing locked. No payment details. Excel export: free. | Nothing is locked. We don't ask for any payment details. The Excel export is free too. |
-| 3:39 | Presenter holds up phone. | Try it yourself. 2 minutes. | Don't trust me. Try it on your phone in 2 minutes and see for yourself. |
-| 3:45 | Quick cuts: visitor with no app installed, an empty table where a rented scanner would be, owner's single phone. | No app. No scanner. Just your phone. | Your visitors don't install anything. You don't rent any scanner. You don't need the organiser's app. Just your phone. |
-| 3:53 | Sign-in screen: Google or phone number. | Only you can read your contacts. | Your contacts? Only you can read them. Sign in with Google or your phone number, and they're backed up. |
-| 3:59 | Real stall owner on camera at their stall. **[EXPO FLOOR]** [PROOF SLOT: one real stall owner, on camera, one or two sentences in their own words about using CallCards at an expo. No script, no numbers unless they are real and recorded. If none exists yet, cut this beat; do not use an actor.] | | *(Stall owner speaks. If no clip yet, skip and go to 4:05.)* |
-| **4:05** | Screen recording: call.cards opens, make card, add catalog PDF, My QR, download tent card, tent card printed and folded on a table. | call.cards | Here's what to do. Go to call dot cards. Make your card. Add your catalog. Print your QR and put it on your table. |
-| 4:16 | Phone: airplane mode on, CallCards open, contact saved. | Test it in airplane mode. | Before you leave for the hall, open the app once. Turn on airplane mode and test it yourself. |
-| 4:23 | End card: tent card on a stall table, URL large. | **Make your free QR at call.cards** | Your next expo is the test. Make your free QR at call dot cards. |
-| 4:30 | End. | | |
+| **0:00** | Evening. Owner's hands open a diary on their lap in a parked car or hotel room. Visiting cards stapled on every page. | **Day 2 is over.** | Day two of the expo is over. Sixty visiting cards in your diary. Not one of them is in your phone. |
+| 0:08 | Owner flips pages. A card with a number in pen and no name. A brochure with a note on the back. | | Some have a note. Some don't. Which one wanted the quotation? |
+| 0:14 | Black card, then text, slow. | **Every day you wait, they remember you less.** | Here's the problem. Every day you wait, they remember you less. |
+| **0:20** | Expo floor: a visitor walks the aisle, bag full of brochures from many stalls. **[EXPO FLOOR]** | They met 8 stalls like yours. | Think about your visitor. They met eight stalls like yours. They took eight brochures. |
+| 0:28 | Calendar pages flip: Day 1, Day 2, Day 3. On the visitor's desk, your brochure sinks lower in the pile. | | Today, they remember your face. By next week, you're one brochure in a bag. |
+| 0:35 | Quick cuts: stall setup, standee going up, owner at the stall at day's end, tired. **[EXPO FLOOR]** | You paid for the stall. These were the reason. | And you paid for that stall. The rent. The travel. Three days on your feet. All for these people. |
+| **0:45** | Black card, then text. | **Not your fault.** | This is not your fault. Paper makes you wait. |
+| 0:49 | Office desk. The diary next to a laptop with an empty Excel sheet. Cursor blinks. | Who will type all this? | Someone has to type all these cards. You tell yourself, "I'll call them next week." But typing takes days. And every day, they remember you less. |
+| **1:05** | Hard cut: a stall table with five QR codes side by side. Labels pop as they're named. **[EXPO FLOOR]** | Instagram / Facebook / Website / WhatsApp / Catalog (Drive) | So stalls try QR codes. One for Instagram. One for Facebook. One for the website. One for WhatsApp. And the catalog on a Drive link. |
+| 1:17 | Phone in hand on the hall floor scans one. Spinner. Still spinning. **[EXPO FLOOR]** [PROOF SLOT: real phone, real hall, a stall QR still loading. No brand visible.] | Still loading… | On a crowded expo network, they load slowly. Some don't open at all. |
+| 1:25 | Screen: thumb swipes away five open tabs. | All gone. | And the minute the visitor clears their tabs, they're all gone. |
+| 1:31 | Owner's phone: contacts list, nothing new since the expo. | Their number? Not on your phone. | And here's the part that hurts. Five QR codes, and not one of them puts their number on your phone. |
+| 1:39 | Pull back on the five-QR table. | Too many QR codes. | Too many QR codes. And still nothing to follow up with. |
+| **1:45** | Clean cut. CallCards tent card on a stall table, one QR. | **One QR.** | So, one QR. |
+| 1:48 | Over-the-shoulder: a visitor scans the tent card with the normal phone camera. **[EXPO FLOOR]** [PROOF SLOT: real visitor at a real stall scanning the tent card, one take, no cuts] | No app. Just the camera. | A visitor scans it with their normal phone camera. Nothing to install. |
+| 1:55 | Screen recording on the visitor's phone (online): the card opens, contact rows, WhatsApp, Instagram and website links. Tap **View Catalog**, swipe two pages. Tap save contact. | Card. Links. Catalog. Small subtitle: Loads fast, even on a crowded expo network. | Your card opens. All your links. Your catalog. They can save your contact in one tap. |
+| 2:05 | Screen recording: the share-back form opens. Name, phone, company. Thumb types. Tap send. | They leave their number. | Then a small form. Name, phone, company. They fill it and tap send. |
+| 2:13 | Split screen: visitor's phone sends, owner's phone shows the new contact in the list. | On your phone. Same day. Small subtitle: Works offline after the first load. | And it's on your phone. Before you leave the hall. |
+| 2:20 | Screen recording: owner opens Booth Mode and types a visitor's details on their own phone. | Won't scan? Type it in. | Some people won't fill the form. That's fine. Open Booth Mode and type their number on your phone. |
+| **2:30** | Owner at the stall table holds up a filled paper visitor form. | **Still on paper?** | And if some visitors still give you paper? |
+| 2:34 | Screen recording: photograph a filled CallCards visitor form. The rows fill in. Thumb checks one against its crop. Save. Then a visiting card photographed: name, number, company fill in. | **Take a photo. CallCards types it in.** | Take a photo. CallCards types it in. You check it, and save. Visiting cards too. |
+| 2:45 | Owner's list: QR contacts and paper contacts in one list. | Everyone in one list. | Now everyone is on your phone. Same day. |
+| **2:50** | Parked car at night, expo hall lights behind. Owner's phone lights up their hand. | **The hall just closed.** | That evening, the hall closes. You sit in the car. |
+| 2:55 | Screen recording: add a note "wants quote for 200 units", tap tag **Quote**, tap the star. Search "quote", short list. | Note. Tag. Star. | You add a note. Tag them: Demo, Quote, Partner. Star the serious ones. Search "quote". |
+| 3:05 | Thumb taps call. | **Same day follow-up.** | And you call them that same evening. While they still remember you. |
+| 3:10 | Screen recording: Download data, tap download, file opens in Excel. | Excel file. One tap. | Need it in Excel? One tap. |
+| **3:15** | Presenter on camera, plain background. | **Free.** | Now, what does it cost? Nothing. CallCards is free. |
+| 3:20 | Presenter, same shot. | What's the catch? | I know. Free makes you ask, "What's the catch?" Here's the honest answer. |
+| 3:26 | Text cards appear one by one, in sync. | Nothing locked. No payment details. Excel export: free. | Nothing is locked. We don't ask for any payment details. The Excel export is free too. |
+| 3:34 | Presenter holds up phone. | Try it yourself. 2 minutes. | Don't trust me. Try it on your phone in 2 minutes and see for yourself. |
+| 3:40 | Quick cuts: visitor with no app installed, an empty table where a rented scanner would be, owner's single phone. | No app. No scanner. Just your phone. | Your visitors don't install anything. You don't rent any scanner. Just your phone. |
+| 3:47 | Sign-in screen: Google or phone number. | Only you can read your contacts. | Your contacts? Only you can read them. Sign in with Google or your phone number, and they're backed up. |
+| 3:53 | Real stall owner on camera at their stall. **[EXPO FLOOR]** [PROOF SLOT: one real stall owner, on camera, one or two sentences in their own words about following up after an expo with CallCards. No script, no numbers unless they are real and recorded. If none exists yet, cut this beat; do not use an actor.] | | *(Stall owner speaks. If no clip yet, skip and go to 3:55.)* |
+| **3:55** | Screen recording: call.cards opens, make card, add catalog PDF, My QR, download tent card, tent card printed and folded on a table. | call.cards | Here's what to do. Go to call dot cards. Make your card. Add your catalog. Print your QR and put it on your table. |
+| 4:06 | End card: tent card on a stall table, URL large. | **Same day follow-up.** **Make your free QR at call.cards** | Every day you wait, they remember you less. At your next expo, follow up the same day. Make your free QR at call dot cards. |
+| 4:15 | End. | | |
 
 ---
 
 ## 3. Cut-down version (about 75 seconds, ~170 words)
 
-Same story order, one line per step. Use the same footage.
+Same spine, one line per step. Use the same footage.
 
 | Time | Visual / B-roll | On-screen text | Voiceover |
 |---|---|---|---|
-| 0:00 | Hand drops the stack of visiting cards on a desk. | **Monday.** | Monday morning. The expo is over, and this is what you brought back. A stack of visiting cards. |
-| 0:07 | Pile, then the stall at day's end. **[EXPO FLOOR]** | You paid for the stall. | You paid for that stall for one reason: these people. Who will call them? |
-| 0:14 | Brochure handed over, visitor walks away. **[EXPO FLOOR]** | Paper only goes one way. | It's not your fault. Paper only goes one way. They take your brochure. You don't get their number. |
-| 0:22 | Tent card. Visitor scans with phone camera. **[EXPO FLOOR]** | **Your catalog for their number.** | So, a better trade. One QR on your table. They scan it with their normal camera. No app. |
-| 0:30 | Catalog opens, form, send; contact appears on owner's phone. | They keep your catalog. You get their number. | They keep your card and catalog. They fill a small form. Their name and number come to your phone. |
-| 0:39 | Airplane mode on, add contact, saved. | Airplane mode ON. | No signal in the hall? Watch. Airplane mode on. I add a contact. Saved. It sends when signal comes back. |
-| 0:49 | Tag Quote, star, Excel file opens. | Note. Tag. Excel. | Tag who wanted a quote. On Monday, you know who to call first. Excel file in one tap. |
-| 0:57 | Presenter. | **Free.** Nothing locked. | And it's free. What's the catch? None. Nothing is locked, and the export is free too. Try it on your phone in 2 minutes. |
-| 1:08 | End card, tent card on table. | **Make your free QR at call.cards** | Your next expo is the test. Make your free QR at call dot cards. |
+| 0:00 | Evening, diary of stapled visiting cards on a lap. | **Day 2 is over.** | Day two of the expo is over. A diary full of cards. None of them in your phone. |
+| 0:07 | Visitor's bag of brochures; calendar flips. **[EXPO FLOOR]** | **Every day you wait, they remember you less.** | They met eight stalls like yours. Every day you wait, they remember you less. |
+| 0:15 | Diary beside an empty Excel sheet. | Paper makes you wait. | It's not your fault. Paper makes you wait. Someone has to type it all. |
+| 0:21 | Five-QR table, spinner, tabs swiped away. **[EXPO FLOOR]** | Too many QR codes. | And five QR codes? Slow on a crowded network. Gone when they clear their tabs. |
+| 0:29 | Tent card, scan, card with links and catalog, form, contact appears on owner's phone. | **One QR.** Card. Links. Catalog. Form. | So, one QR. Your card, your links, your catalog, and a form. Their number comes to your phone. |
+| 0:39 | Visitor form photographed, rows fill in. | Still on paper? Take a photo. CallCards types it in. | Still on paper? Take a photo. CallCards types it in. |
+| 0:46 | Car at night: tag Quote, star, tap call. | **Same day follow-up.** | That evening, tag who wanted a quote. Call them while they still remember you. |
+| 0:55 | Presenter. | **Free.** Nothing locked. | And it's free. What's the catch? None. Nothing is locked, and the Excel export is free too. Try it on your phone in 2 minutes. |
+| 1:07 | End card, tent card on table. | **Make your free QR at call.cards** | Next expo, follow up the same day. Make your free QR at call dot cards. |
 | 1:15 | End. | | |
 
 ---
 
 ## 4. Alternate opening hooks (A/B test)
 
-Each replaces 0:00–0:25 of the full script and must flow into "Think about what that stall cost you."
+Each replaces 0:00–0:20 of the full script and must flow into "Think about your visitor. They met eight stalls like yours."
 
-**Chosen (control): the Monday pile.** "Monday morning. The expo ended yesterday. And this is what you brought back." Unaware buyers, pure scene, no product.
+**Chosen (control): the evening after the hall.** "Day two of the expo is over. Sixty visiting cards in your diary. Not one of them is in your phone." Unaware buyers, pure scene, no product.
 
-| Variant | Awareness | Visual | On-screen text | Voiceover (0:00–0:25) |
+| Variant | Awareness | Visual | On-screen text | Voiceover (0:00–0:20) |
 |---|---|---|---|---|
-| **A. Count the cards** | Unaware | Hand counting visiting cards into piles on a desk; then a phone call log with almost nothing in it. | Count the cards. Now count your calls. | Count the visiting cards from your last expo. Now count how many of them you called. Be honest. Most of us say, "I'll call them next week." Then next week becomes next month. |
-| **B. No signal in Hall 3** | Problem-aware | Crowded hall, phone status bar "No service", a form spinning, visitor walking off. **[EXPO FLOOR]** | No signal in Hall 3? Still saved. | Peak hour. Four people at your stall. The form won't load. "Network is not coming." The visitor says, "I'll come back later." They don't. What if your phone saved them anyway? |
-| **C. Your QR goes to your website** | Solution-aware | Phone scans a stall QR, a website opens, nothing else. Then the owner's empty contact list. | Your QR goes to your website. What comes back? | Your stall has a QR. It opens your website. Nice. Now tell me: what came back to you? Their name? Their number? Nothing. The visitor took. You got nothing. |
+| **A. 8 stalls like yours** | Unaware | A visitor's hand holding a fat stack of brochures from many stalls. Then a calendar flipping. **[EXPO FLOOR]** | They met 8 stalls like yours. Who messaged first? | Your visitor met eight stalls like yours today. Tonight, one of them sends a message. Is it you? Every day you wait, they remember you less. |
+| **B. Who will type all this?** | Problem-aware | A stack of filled paper forms and visiting cards next to an empty Excel sheet. | Who will type all this? | A stack of visiting cards. An empty Excel sheet. "I'll do it next week." But next week, they remember you less. |
+| **C. Five QR codes** | Solution-aware | Phone scans one of five QRs on a stall table; spinner; tabs swiped away. | Five QR codes on your table. Which one did they scan? | Five QR codes on your table. Instagram, website, WhatsApp, a Drive link. Slow on a crowded network. Gone when they clear their tabs. And their number? Not on your phone. |
 
-Test plan: run the control against one variant at a time. Measure hook rate (3-second view) and click-through to call.cards. Change nothing else.
+Test plan: run the control against one variant at a time. Measure hook rate (3-second view) and click-through to call.cards. Change nothing else. If C wins, the founder QR-villain video (`FOUNDER-QR-VILLAIN-SCRIPT-2026-11.md`) is the natural next test.
 
 ---
 
 ## 5. Footage and screen recordings needed
 
-**Expo floor** = needs a real expo, real stall, real visitors. Everything else can be shot at a desk or as screen recordings.
+**Expo floor** = needs a real expo, real stall, real visitors. Everything else can be shot at a desk, in a car, or as screen recordings.
 
 | # | Shot | Used at | Expo floor? | Notes |
 |---|---|---|---|---|
-| 1 | Hand drops a stack of visiting cards, forms and a brochure on a desk | 0:00 (full, cut-down) | No | Use real cards from a past expo if you have them. |
-| 2 | Empty Excel sheet on a laptop beside the pile | 0:14 | No | |
-| 3 | Stall setup: standee, brochure boxes, owner tired at day's end | 0:25 | **Yes** | Can be shot during setup day. |
-| 4 | Owner hands a brochure, visitor walks away into the crowd | 0:50 | **Yes** | Ask a friend to play the visitor if needed; real crowd behind. |
-| 5 | Stall QR opening a generic website | 1:05 | No | Screen recording. Do not show a real competitor's brand. |
-| 6 | Google Form spinning, status bar "No service" | 1:12 | No | Screen recording with data off. |
-| 7 | **[PROOF SLOT]** No-signal hall, phone showing "No service" | 1:22 | **Yes** | Ideally the AVM Expo basement hall (observed 9 Aug 2026). If no footage exists, use a still with an honest caption or cut the line. |
-| 8 | Tent card with one QR on a stall table | 1:30, 4:23 | Better on floor | Print from the tent-card generator. Can fake on a desk for the end card. |
-| 9 | **[PROOF SLOT]** Real visitor scans the tent card with the normal camera | 1:36 | **Yes** | One take, no cuts. Visitor's phone **must have signal** (a first visit with no signal loads nothing). |
-| 10 | Visitor's phone: card opens, View Catalog, save contact | 1:45 | No | Screen recording on a phone that is online. Make sure the card has a catalog PDF. |
-| 11 | Share-back form: name, phone, company, send | 1:54 | No | Screen recording. Use a fake test visitor. |
-| 12 | Split screen: send on visitor phone, contact appears on owner's Cards list | 2:02 | No | Two phones, both online. |
-| 13 | Booth Mode: owner types a visitor's details | 2:13 | No | Owner account signed in with Google or phone (Booth Mode needs it). |
-| 14 | **Airplane mode demo**, one unbroken take: turn on airplane mode, open CallCards, add contact, save, appears in list | 2:25 | No | The key proof. Open the app once with signal first. Keep the status bar visible the whole time. Never cut mid-take. |
-| 15 | Airplane mode off, same contact on the laptop (same account) | 2:38 | No | Same account on phone and laptop. Do not show a second staff device. |
-| 16 | Offline QR toggle on My QR; visitor phone with no signal scans and gets the save-contact screen | 2:48 | No | Card needs a name or company, or the toggle is hidden. |
-| 17 | Note, tag "Quote", star on a contact | 3:00 | No | Default tags are Demo, Quote, Partner. |
-| 18 | Search "quote" on Monday desk, tap call | 3:09 | No | |
-| 19 | Download data → file opens in Excel, airplane icon visible | 3:14 | No | |
-| 20 | Presenter on camera (founder) for the offer and catch | 2:20, 3:20–3:45 | No | Plain background, natural Indian English. |
-| 21 | Sign-in screen: Google / phone number | 3:53 | No | |
-| 22 | **[PROOF SLOT]** Real stall owner, on camera, own words | 3:59 | **Yes** | No testimonial exists yet. Do not script numbers. Cut the beat if you don't have it. |
-| 23 | (Optional, 2 minutes is confirmed) Timed setup on a fresh phone, call.cards → card → catalog → tent card | 3:39, 4:05 | No | Confirms "2 minutes". Use the real time if it is longer. |
-| 24 | Alt hook A: counting cards, near-empty call log | Hook A | No | |
-| 25 | Alt hook B: peak hour at a stall, form spinning | Hook B | **Yes** | |
-| 26 | Alt hook C: QR opening a website | Hook C | No | Reuse shot 5. |
+| 1 | Evening: diary of stapled visiting cards on a lap (car or hotel room) | 0:00 (full, cut-down) | No | Use real cards from a past expo if you have them. |
+| 2 | Visitor walking an aisle, bag full of brochures from many stalls | 0:20 | **Yes** | Avoid clear faces and brand names. |
+| 3 | Calendar flip; your brochure sinking in a pile on a desk | 0:28 | No | Motion graphics or a desk shot. |
+| 4 | Stall setup and owner tired at day's end | 0:35 | **Yes** | Can be shot during setup day. |
+| 5 | Diary next to a laptop with an empty Excel sheet | 0:49 | No | |
+| 6 | Stall table or standee with 5 QR codes | 1:05, 1:39 | **Yes** (or a desk mock) | Shoot wide, then a slow push. Reuse the founder video's B-roll. |
+| 7 | **[PROOF SLOT]** Phone on the hall floor, a stall QR still loading | 1:17 | **Yes** | Real crowd behind. No brand visible. |
+| 8 | Five browser tabs swiped closed | 1:25 | No | Screen recording. Generic pages only. |
+| 9 | Owner's contacts list with nothing new | 1:31 | No | Demo data. |
+| 10 | Tent card with one QR on a stall table | 1:45, 4:06 | Better on floor | Print from the tent-card generator. Can fake on a desk for the end card. |
+| 11 | **[PROOF SLOT]** Real visitor scans the tent card with the normal camera | 1:48 | **Yes** | One take, no cuts. Visitor's phone **must have signal** (a first visit with no signal loads nothing). |
+| 12 | Visitor's phone: card, links, View Catalog, save contact | 1:55 | No | Screen recording on a phone that is online. Card needs a catalog PDF. |
+| 13 | Share-back form: name, phone, company, send | 2:05 | No | Screen recording. Use a fake test visitor. |
+| 14 | Split screen: send on visitor phone, contact appears on owner's list | 2:13 | No | Two phones, both online. |
+| 15 | Booth Mode: owner types a visitor's details | 2:20 | No | Owner account signed in with Google or phone (Booth Mode needs it). |
+| 16 | Filled CallCards visitor form photographed, rows fill in, one checked, Save | 2:34 | No | Must be **CallCards' printed visitor form** (Profile → Print Visitor Forms). Needs signal and sign-in. |
+| 17 | Visiting card photographed, contact fills in | 2:34 | No | Card scanner → Quick Add. Needs signal. |
+| 18 | Owner's list with QR and paper contacts together | 2:45 | No | |
+| 19 | Parked car at night, owner's phone lights a hand | 2:50 | No | Face can stay out of frame. Status-bar clock set to an evening time. |
+| 20 | Note, tag "Quote", star, search "quote", tap call | 2:55–3:05 | No | Default tags are Demo, Quote, Partner. Show a call, not one-tap WhatsApp. |
+| 21 | Download data → file opens in Excel | 3:10 | No | |
+| 22 | Presenter on camera (founder) for the offer and catch | 3:15–3:40 | No | Plain background, natural Indian English. |
+| 23 | Sign-in screen: Google / phone number | 3:47 | No | |
+| 24 | **[PROOF SLOT]** Real stall owner, on camera, own words | 3:53 | **Yes** | No testimonial exists yet. Do not script numbers. Cut the beat if you don't have it. |
+| 25 | Timed setup on a fresh phone, call.cards → card → catalog → tent card | 3:34, 3:55 | No | Confirms "2 minutes". Use the real time if it is longer. |
+| 26 | Alt hook A: visitor's stack of brochures, calendar flip | Hook A | **Yes** | Reuse shots 2 and 3. |
+| 27 | Alt hook B: paper stack beside empty Excel | Hook B | No | Reuse shot 5. |
+| 28 | Alt hook C: five QRs, spinner, tabs | Hook C | Yes (or desk mock) | Reuse shots 6–8. |
 
-**Proof slots that need a real expo floor:** 7 (no-signal hall), 9 (real visitor scanning), 22 (stall owner on camera).
-**Proof slot that does not:** 23 (timed setup).
+**Proof slots that need a real expo floor:** 7 (QR still loading in a real hall), 11 (real visitor scanning), 24 (stall owner on camera).
+**Proof slot that does not:** 25 (timed setup).
 
-**Proof we still don't have and must not imply:** scan-to-form-fill rate, any expo outcome numbers (AVM Expo has no recorded counts), any testimonial. Measure the fill rate at the next expo before any future cut quotes a number.
+**Proof we still don't have and must not imply:** scan-to-form-fill rate, any load-speed number, any expo outcome numbers, any testimonial, any story of a deal lost to a faster stall. Measure the fill rate at the next expo before any future cut quotes a number.
