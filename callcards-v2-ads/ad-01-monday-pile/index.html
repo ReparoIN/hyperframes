@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>CallCards v2 - The Monday Pile</title>
+<script src="../../shared/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0d1f35}
+.layer{position:absolute;inset:0;overflow:hidden}
+
+/* ---------- desk (scenes 1-4) ---------- */
+#desk{background:#e9e4da}
+#desk-tex{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#f5f1e8 0%,#e9e4da 55%,#d9d2c4 100%)}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1150px}
+.card{position:absolute;width:340px;height:200px;border-radius:10px;box-shadow:0 3px 10px rgba(13,31,53,.18);padding:22px 24px}
+.card .lg{width:46px;height:46px;border-radius:8px;margin-bottom:22px}
+.card .l1{height:16px;width:62%;border-radius:4px;margin-bottom:12px}
+.card .l2{height:11px;width:44%;border-radius:4px;margin-bottom:8px;opacity:.6}
+.card .l3{height:11px;width:52%;border-radius:4px;opacity:.6}
+#band-stack{position:absolute;left:180px;top:930px;width:360px;height:214px}
+#band-stack .sh{position:absolute;inset:0;border-radius:10px;background:#fbf8f1;box-shadow:0 2px 6px rgba(13,31,53,.2)}
+#band{position:absolute;left:150px;top:-14px;width:46px;height:242px;border-radius:14px;background:#c9864a;opacity:.92;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+#form-sheet{position:absolute;left:600px;top:1150px;width:380px;height:520px;background:#fdfdfb;border-radius:4px;box-shadow:0 4px 14px rgba(13,31,53,.18);padding:44px 36px}
+#form-sheet .fl{height:12px;background:#cbd5e1;border-radius:3px;margin-bottom:26px}
+#staple{position:absolute;left:22px;top:20px;width:54px;height:8px;border-radius:3px;background:#8a96a6;transform:rotate(-35deg)}
+#brochure{position:absolute;left:150px;top:1130px;width:330px;height:430px;transform:rotate(-9deg);border-radius:6px;background:linear-gradient(135deg,#00b37d 0 38%,#0d1f35 38% 100%);box-shadow:0 4px 14px rgba(13,31,53,.25)}
+#laptop{position:absolute;left:-140px;top:1620px;width:640px;height:430px;border-radius:26px;background:#3a4452;box-shadow:0 8px 24px rgba(13,31,53,.3)}
+#laptop::after{content:'';position:absolute;left:290px;top:185px;width:60px;height:60px;border-radius:50%;background:#4a5566}
+#mug{position:absolute;left:840px;top:1300px;width:190px;height:190px;border-radius:50%;background:#f8f8f6;box-shadow:0 6px 16px rgba(13,31,53,.25)}
+#mug::before{content:'';position:absolute;left:24px;top:24px;width:142px;height:142px;border-radius:50%;background:#5b3a22}
+#mug::after{content:'';position:absolute;left:-46px;top:72px;width:60px;height:46px;border-radius:24px 0 0 24px;border:12px solid #f8f8f6;border-right:none}
+.steam{position:absolute;width:30px;height:120px;border-radius:15px;background:rgba(255,255,255,.55);filter:blur(10px)}
+#light-warm{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(255,206,140,.30) 0%,rgba(255,206,140,0) 60%)}
+#light-cool{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(13,31,53,.10) 0%,rgba(13,31,53,.42) 100%);opacity:0}
+
+/* captions on desk */
+.cap{position:absolute;left:72px;right:72px;top:250px;text-align:center;color:#0d1f35;font-weight:800;line-height:1.1;letter-spacing:-1.5px}
+.cap span{display:block}
+.cap em{color:#00b37d;font-style:normal}
+#t1{top:330px;font-size:210px;letter-spacing:-6px}
+#t2,#t3{font-size:80px}
+.cap.pill span{display:inline-block;background:rgba(245,241,232,.92);padding:10px 26px;border-radius:18px;margin-bottom:10px}
+
+/* scene 4: flip */
+#flip{background:rgba(13,31,53,.62)}
+#flip-wrap{position:absolute;left:190px;top:900px;width:700px;height:410px;perspective:1800px}
+#flip-card{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#front{background:#fbf8f1;padding:52px 56px}
+#front .lg{width:92px;height:92px;border-radius:16px;background:#c0392b;margin-bottom:46px}
+#front .l1{height:30px;width:58%;background:#0d1f35;border-radius:6px;margin-bottom:22px}
+#front .l2{height:20px;width:40%;background:#94a3b8;border-radius:5px;margin-bottom:14px}
+#front .l3{height:20px;width:50%;background:#94a3b8;border-radius:5px}
+#back{background:#f6f3ec;transform:rotateY(180deg)}
+#t4{color:#fff;font-size:84px}
+#t4 em{color:#5eead4}
+
+/* scenes 5-6: stall + phones */
+.dark{background:radial-gradient(ellipse at 50% 40%,#16304f 0%,#0d1f35 70%)}
+#table{position:absolute;left:0;right:0;top:1380px;bottom:0;background:#1b3657}
+#table-edge{position:absolute;left:0;right:0;top:1380px;height:10px;background:#244569}
+#tent{position:absolute;left:300px;top:900px;width:480px;height:560px;background:#fff;border-radius:18px 18px 6px 6px;box-shadow:0 20px 50px rgba(0,0,0,.4);padding:60px 60px 0}
+#tent .qr{width:360px;height:360px}
+#tent .tl{margin-top:34px;height:16px;width:60%;margin-left:20%;border-radius:4px;background:#00b37d}
+.phone{position:absolute;left:290px;top:640px;width:500px;height:1020px;border-radius:72px;background:#0a1626;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.screen{position:absolute;inset:22px;border-radius:52px;overflow:hidden;background:#fff}
+.scr{position:absolute;inset:0;background:#fff}
+#scr-cam{background:#111}
+#scr-cam .qr{position:absolute;left:90px;top:270px;width:276px;height:276px;opacity:.85}
+.br{position:absolute;width:70px;height:70px;border:8px solid #00b37d}
+#scanline{position:absolute;left:70px;right:70px;top:250px;height:6px;background:#00b37d;box-shadow:0 0 22px #00b37d}
+.apphd{height:150px;background:#0d1f35;padding:72px 36px 0;color:#fff;font-size:30px;font-weight:800}
+.apphd small{display:block;font-size:20px;font-weight:600;color:#94a3b8;margin-top:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:28px}
+.tile{height:240px;border-radius:20px}
+.tile:nth-child(1){background:#dbeafe}.tile:nth-child(2){background:#dcfce7}.tile:nth-child(3){background:#fef3c7}.tile:nth-child(4){background:#fce7f3}
+.fpad{padding:34px 34px}
+.ftitle{font-size:34px;font-weight:800;color:#0d1f35;margin-bottom:30px}
+.flbl{font-size:20px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.fin{height:84px;border-radius:16px;border:3px solid #cbd5e1;padding:0 22px;display:flex;align-items:center;font-size:32px;font-weight:600;color:#0d1f35;margin-bottom:28px;overflow:hidden;white-space:nowrap}
+.btn{height:96px;border-radius:20px;background:#00b37d;color:#fff;font-size:36px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:12px}
+.row{display:flex;align-items:center;gap:14px;padding:26px 24px;border-bottom:2px solid #eef2f6;background:#fff}
+.av{width:72px;height:72px;border-radius:50%;background:#cbd5e1;flex:none}
+.rt{flex:1}
+.rn{height:18px;width:60%;border-radius:4px;background:#cbd5e1;margin-bottom:12px}
+.rp{height:14px;width:42%;border-radius:4px;background:#e2e8f0}
+.row.lead .av{background:#00b37d;color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lname{font-size:30px;font-weight:800;color:#0d1f35;white-space:nowrap}
+.lnum{font-size:24px;font-weight:600;color:#64748b;margin-top:4px}
+.newtag{font-size:18px;font-weight:800;color:#00b37d;letter-spacing:1px}
+.star{width:46px;height:46px;flex:none}
+.chip{display:inline-block;margin-top:10px;padding:6px 18px;border-radius:999px;background:#0d1f35;color:#fff;font-size:20px;font-weight:800;letter-spacing:.5px}
+.callbtn{width:64px;height:64px;border-radius:50%;background:#00b37d;flex:none;display:flex;align-items:center;justify-content:center}
+#t5,#t6{color:#fff;top:200px;font-size:72px}
+#t5 em,#t6 em{color:#00d492}
+
+/* scene 7: end card */
+#sc7{background:#0d1f35}
+.cta-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:80px}
+#c-head{font-size:112px;font-weight:800;color:#fff;letter-spacing:-3px;line-height:1.05;text-align:center}
+#c-head em{color:#00d492;font-style:normal}
+#c-sub{font-size:46px;font-weight:600;color:#cbd5e1;letter-spacing:0}
+.url-bar{background:#e8eef5;border-radius:16px;padding:28px 56px;display:flex;align-items:center;margin-top:16px}
+.url-prefix{font-size:44px;font-weight:500;color:#94a3b8}
+.url-domain{font-size:60px;font-weight:800;color:#0d1f35;letter-spacing:-0.5px}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="callcards-v2-ad-01" data-start="0" data-width="1080" data-height="1920" data-duration="30.88" data-fps="30" style="position:absolute;inset:0;width:1080px;height:1920px">
+
+<audio id="vo"    class="clip" data-start="0" data-duration="30.88" data-track-index="8" src="assets/voiceover.mp3"></audio>
+<audio id="music" class="clip" data-start="0" data-duration="30.88" data-track-index="9" src="assets/music-bed.mp3" data-volume="0.12"></audio>
+
+<!-- ===== Scenes 1-4: one continuous top-down desk shot ===== -->
+<div id="desk" class="layer clip" data-start="0" data-duration="14.5" data-track-index="0" style="z-index:1">
+  <div id="desk-tex"></div>
+  <div id="cam">
+    <div id="laptop"></div>
+    <div id="brochure"></div>
+    <div id="form-sheet"><div id="staple"></div><div class="fl" style="width:70%"></div><div class="fl"></div><div class="fl" style="width:84%"></div><div class="fl" style="width:60%"></div><div class="fl"></div><div class="fl" style="width:76%"></div><div class="fl" style="width:50%"></div></div>
+    <div id="pile"></div>
+    <div id="band-stack"><div class="sh" style="transform:translate(6px,8px)"></div><div class="sh" style="transform:translate(3px,4px)"></div><div class="sh"></div><div id="band"></div></div>
+    <div id="mug"></div>
+    <div class="steam" id="st1" style="left:890px;top:1190px"></div>
+    <div class="steam" id="st2" style="left:940px;top:1170px"></div>
+    <div class="steam" id="st3" style="left:985px;top:1200px"></div>
+  </div>
+  <div id="light-warm"></div>
+  <div id="light-cool"></div>
+</div>
+
+<p id="t1" class="cap clip" data-start="0" data-duration="3" data-track-index="1" style="z-index:5"><span>Monday.</span></p>
+<p id="t2" class="cap pill clip" data-start="3" data-duration="4" data-track-index="1" style="z-index:5"><span>Count the cards.</span><span>Now count <em>your calls.</em></span></p>
+<p id="t3" class="cap pill clip" data-start="7" data-duration="4" data-track-index="1" style="z-index:5"><span>You paid for the stall.</span><span>These were <em>the reason.</em></span></p>
+
+<!-- ===== Scene 4: the flip ===== -->
+<div id="flip" class="layer clip" data-start="11" data-duration="3.5" data-track-index="2" style="z-index:3">
+  <div id="flip-wrap"><div id="flip-card">
+    <div id="front" class="face"><div class="lg"></div><div class="l1"></div><div class="l2"></div><div class="l3"></div></div>
+    <div id="back" class="face"></div>
+  </div></div>
+</div>
+<p id="t4" class="cap clip" data-start="11" data-duration="3" data-track-index="1" style="z-index:5"><span>Paper only takes.</span><span>It gives <em>nothing back.</em></span></p>
+
+<!-- ===== Scene 5: QR on the stall table ===== -->
+<div id="sc5" class="layer dark clip" data-start="14" data-duration="7.5" data-track-index="3" style="z-index:4">
+  <div id="table"></div><div id="table-edge"></div>
+  <div id="tent"><svg class="qr" id="qr-tent" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><div class="tl"></div></div>
+  <!-- visitor phone -->
+  <div class="phone" id="vphone"><div class="screen">
+    <div class="scr" id="scr-cam">
+      <svg class="qr" id="qr-cam" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
+      <div class="br" style="left:60px;top:240px;border-right:none;border-bottom:none;border-radius:14px 0 0 0"></div>
+      <div class="br" style="right:60px;top:240px;border-left:none;border-bottom:none;border-radius:0 14px 0 0"></div>
+      <div class="br" style="left:60px;top:506px;border-right:none;border-top:none;border-radius:0 0 0 14px"></div>
+      <div class="br" style="right:60px;top:506px;border-left:none;border-top:none;border-radius:0 0 14px 0"></div>
+      <div id="scanline"></div>
+    </div>
+    <div class="scr" id="scr-cat"><div class="apphd">Shree Packaging<small>Catalog</small></div><div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div></div>
+    <div class="scr" id="scr-form"><div class="apphd">Shree Packaging<small>Catalog</small></div><div class="fpad">
+      <div class="ftitle">Get this catalog</div>
+      <div class="flbl">Name</div><div class="fin"><span id="f-name" style="display:inline-block;overflow:hidden;white-space:nowrap">Ravi Kumar</span></div>
+      <div class="flbl">Number</div><div class="fin"><span id="f-num" style="display:inline-block;overflow:hidden;white-space:nowrap">98765 43210</span></div>
+      <div class="btn" id="sendbtn">Send</div>
+    </div></div>
+  </div></div>
+  <!-- owner phone -->
+  <div class="phone" id="ophone"><div class="screen">
+    <div class="apphd">Leads<small>Today</small></div>
+    <div id="o-new" class="row lead"><div class="av">R</div><div class="rt"><div class="lname">Ravi Kumar</div><div class="lnum">98765 43210</div></div><div class="newtag">NEW</div></div>
+    <div class="row"><div class="av"></div><div class="rt"><div class="rn"></div><div class="rp"></div></div></div>
+    <div class="row"><div class="av"></div><div class="rt"><div class="rn" style="width:50%"></div><div class="rp"></div></div></div>
+    <div class="row"><div class="av"></div><div class="rt"><div class="rn" style="width:66%"></div><div class="rp"></div></div></div>
+  </div></div>
+</div>
+<p id="t5" class="cap clip" data-start="14" data-duration="7" data-track-index="1" style="z-index:6"><span>They get your catalog.</span><span><em>You get their number.</em></span></p>
+
+<!-- ===== Scene 6: star who's serious ===== -->
+<div id="sc6" class="layer dark clip" data-start="21" data-duration="4.5" data-track-index="4" style="z-index:5">
+  <div class="phone" id="ophone2"><div class="screen">
+    <div class="apphd">Leads<small>Today</small></div>
+    <div class="row lead" id="r-ravi"><div class="av">R</div><div class="rt"><div class="lname">Ravi Kumar</div><div class="lnum">98765 43210</div><div class="chip" id="chip">Quote</div></div>
+      <svg class="star" viewBox="0 0 24 24"><path id="star-o" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round"/><path id="star-f" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#f5a623" style="transform-origin:12px 12px"/></svg>
+      <div class="callbtn" id="callbtn"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></div>
+    </div>
+    <div class="row"><div class="av"></div><div class="rt"><div class="rn"></div><div class="rp"></div></div></div>
+    <div class="row"><div class="av"></div><div class="rt"><div class="rn" style="width:50%"></div><div class="rp"></div></div></div>
+    <div class="row"><div class="av"></div><div class="rt"><div class="rn" style="width:66%"></div><div class="rp"></div></div></div>
+  </div></div>
+</div>
+<p id="t6" class="cap clip" data-start="21" data-duration="4" data-track-index="2" style="z-index:7"><span>Star who's serious.</span><span><em>Call them first.</em></span></p>
+
+<!-- ===== Scene 7: URL bar end card ===== -->
+<div id="sc7" class="layer clip" data-start="25" data-duration="5.88" data-track-index="5" style="z-index:8">
+  <div class="cta-wrap">
+    <p id="c-head">Make your <em>free</em> QR</p>
+    <p id="c-sub">2 minutes · no app to install</p>
+    <div class="url-bar" id="c-url"><span class="url-prefix">https://</span><span class="url-domain">call.cards</span></div>
+  </div>
+</div>
+
+<img id="watermark" src="../shared/cc-light.png" style="position:absolute;bottom:48px;right:48px;width:128px;opacity:0.55;pointer-events:none;z-index:100">
+
+<script>
+/* Scene start times. Rewritten by sync-v2-tts.py from measured TTS durations. */
+const T = {"vo7":25.7,"s1":0.0,"s2":3.0,"s3":7.0,"s4":11.0,"s5":14.0,"s6":21.0,"s7":25.0,"end":30.88}; /*TIMING*/
+
+/* deterministic PRNG (no Math.random in compositions) */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd = mulberry32(20261111);
+const gauss = () => (rnd()+rnd()+rnd()-1.5)/1.5;
+
+/* --- build the card pile --- */
+const STYLES = [
+  {bg:'#ffffff',lg:'#00b37d',ln:'#334155'},{bg:'#fbf8f1',lg:'#c0392b',ln:'#334155'},
+  {bg:'#eef2f6',lg:'#2563eb',ln:'#1e293b'},{bg:'#0d1f35',lg:'#f5a623',ln:'#e2e8f0'},
+  {bg:'#fff4e0',lg:'#7c3aed',ln:'#3f3f46'},{bg:'#ffffff',lg:'#0d1f35',ln:'#475569'},
+  {bg:'#f1f5f9',lg:'#db2777',ln:'#334155'}
+];
+const pile = document.getElementById('pile');
+const cards = [];
+for (let i = 0; i < 30; i++) {
+  const s = STYLES[Math.floor(rnd()*STYLES.length)];
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.style.background = s.bg;
+  el.innerHTML = `<div class="lg" style="background:${s.lg}"></div><div class="l1" style="background:${s.ln}"></div><div class="l2" style="background:${s.ln}"></div><div class="l3" style="background:${s.ln}"></div>`;
+  const fx = 540 - 170 + gauss()*190, fy = 1150 - 100 + gauss()*170;
+  el.style.left = fx + 'px'; el.style.top = fy + 'px';
+  pile.appendChild(el);
+  cards.push({el, dx: (540-170) - fx + gauss()*14, dy: (1150-100) - fy, rot: gauss()*55, r0: gauss()*6});
+}
+
+/* --- QR-like pattern (decorative, not a real code) --- */
+function drawQR(svg, seed){
+  const r = mulberry32(seed); let d = '';
+  const finder = (x,y)=>{d+=`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;};
+  finder(0,0); finder(18,0); finder(0,18);
+  for (let y=0;y<25;y++) for (let x=0;x<25;x++){
+    const inF = (x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
+    if (!inF && r()<0.48) d+=`M${x} ${y}h1v1h-1z`;
+  }
+  svg.innerHTML = `<path d="${d}" fill="#0d1f35" fill-rule="evenodd"/>`;
+}
+drawQR(document.getElementById('qr-tent'), 7);
+drawQR(document.getElementById('qr-cam'), 7);
+document.querySelector('#qr-cam path').setAttribute('fill','#e2e8f0');
+
+/* --- initial states --- */
+gsap.set('#vphone',{y:1300});
+gsap.set('#ophone',{x:1000});
+gsap.set(['#scr-cat','#scr-form'],{opacity:0});
+gsap.set('#o-new',{opacity:0,x:-60});
+gsap.set('#star-f',{scale:0,opacity:0});
+gsap.set('#chip',{scale:0,opacity:0});
+gsap.set('#f-name',{width:0});
+gsap.set('#f-num',{width:0});
+gsap.set(document.getElementById('music'),{volume:0.12});
+
+const tl = gsap.timeline({paused:true});
+
+/* S1 (0-3): the drop + spill */
+cards.forEach((c,i)=>{
+  tl.fromTo(c.el,{x:c.dx,y:c.dy-1700,rotation:c.r0},{x:c.dx,y:c.dy,duration:0.32,ease:'power2.in'},0.08+i*0.004);
+  tl.to(c.el,{x:0,y:0,rotation:c.rot,duration:0.6,ease:'power3.out'},0.40+i*0.006);
+});
+tl.fromTo('#band-stack',{y:-1700,rotation:-4},{y:0,rotation:-14,duration:0.34,ease:'power2.in'},0.16);
+tl.fromTo('#form-sheet',{y:-1800,rotation:2},{y:0,rotation:8,duration:0.36,ease:'power2.in'},0.04);
+tl.fromTo('#cam',{scale:1.02},{scale:1,duration:0.25,ease:'power4.out'},0.42); // impact bump
+tl.fromTo('#t1',{opacity:0,scale:1.25},{opacity:1,scale:1,duration:0.35,ease:'back.out(2)'},0.45);
+
+/* S2: slow push-in on the pile */
+tl.to('#cam',{scale:1.32,duration:(T.s3-T.s2)+0.3,ease:'sine.inOut'},T.s2);
+tl.fromTo('#t2 span:nth-child(1)',{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:'power3.out'},T.s2+0.15);
+tl.fromTo('#t2 span:nth-child(2)',{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:'power3.out'},T.s2+Math.min(1.9,(T.s3-T.s2)*0.5));
+
+/* S3: pull back to the desk, coffee goes cold */
+tl.to('#cam',{scale:0.86,y:-230,duration:0.9,ease:'power2.inOut'},T.s3);
+tl.to('#light-warm',{opacity:0,duration:(T.s4-T.s3),ease:'none'},T.s3+0.3);
+tl.to('#light-cool',{opacity:1,duration:(T.s4-T.s3),ease:'none'},T.s3+0.3);
+['#st1','#st2','#st3'].forEach((s,i)=>{
+  tl.fromTo(s,{opacity:0.9,y:0},{opacity:0,y:-120,duration:1.2+i*0.4,ease:'sine.out'},T.s3+0.4+i*0.5);
+});
+tl.fromTo('#t3 span:nth-child(1)',{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:'expo.out'},T.s3+0.15);
+tl.fromTo('#t3 span:nth-child(2)',{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:'expo.out'},T.s3+Math.min(1.8,(T.s4-T.s3)*0.5));
+
+/* S4: one card flipped over, blank back */
+tl.fromTo('#flip',{opacity:0},{opacity:1,duration:0.35,ease:'power2.out'},T.s4);
+tl.fromTo('#flip-wrap',{y:180,scale:0.6,rotation:-12},{y:0,scale:1,rotation:-3,duration:0.5,ease:'power3.out'},T.s4);
+tl.fromTo('#flip-card',{rotationY:0},{rotationY:180,duration:0.7,ease:'power2.inOut'},T.s4+0.7);
+tl.fromTo('#t4 span:nth-child(1)',{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:'power3.out'},T.s4+0.2);
+tl.fromTo('#t4 span:nth-child(2)',{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:'power3.out'},T.s4+1.3);
+
+/* S5: QR tent card -> scan -> catalog -> form -> send -> owner's phone */
+const d5 = T.s6 - T.s5;
+const k = d5 / 7; // stretch sub-beats if the section ran long
+tl.fromTo('#sc5',{opacity:0},{opacity:1,duration:0.4,ease:'power2.out'},T.s5);
+tl.fromTo('#tent',{y:80,opacity:0},{y:0,opacity:1,duration:0.5,ease:'back.out(1.4)'},T.s5+0.15);
+tl.fromTo('#t5 span:nth-child(1)',{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:'power3.out'},T.s5+2.0*k);
+tl.to('#vphone',{y:0,duration:0.55,ease:'power3.out'},T.s5+1.3*k);
+tl.fromTo('#scanline',{y:0},{y:290,duration:0.45,ease:'sine.inOut',yoyo:true,repeat:1},T.s5+1.75*k);
+tl.set('#scr-cat',{opacity:1},T.s5+2.4*k);
+tl.fromTo('#scr-cat .tile',{opacity:0,y:30},{opacity:1,y:0,duration:0.35,stagger:0.07,ease:'power2.out'},T.s5+2.5*k);
+tl.set('#scr-form',{opacity:1},T.s5+3.4*k);
+tl.to('#f-name',{width:250,duration:0.5,ease:'steps(10)'},T.s5+3.7*k);
+tl.to('#f-num',{width:230,duration:0.5,ease:'steps(11)'},T.s5+4.3*k);
+tl.to('#sendbtn',{scale:0.92,duration:0.1,ease:'power1.in',yoyo:true,repeat:1},T.s5+4.95*k);
+tl.to('#vphone',{x:-1000,duration:0.5,ease:'power3.in'},T.s5+5.3*k);
+tl.to('#ophone',{x:0,duration:0.55,ease:'power3.out'},T.s5+5.5*k);
+tl.fromTo('#t5 span:nth-child(2)',{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:'back.out(1.6)'},T.s5+5.0*k);
+tl.to('#o-new',{opacity:1,x:0,duration:0.45,ease:'back.out(1.8)'},T.s5+6.0*k);
+
+/* S6: star + Quote tag, call first */
+tl.fromTo('#sc6',{opacity:0},{opacity:1,duration:0.35,ease:'power2.out'},T.s6);
+tl.fromTo('#ophone2',{scale:1},{scale:1.08,duration:(T.s7-T.s6),ease:'sine.out'},T.s6);
+tl.to('#star-f',{scale:1,opacity:1,duration:0.4,ease:'back.out(3)'},T.s6+0.5);
+tl.to('#chip',{scale:1,opacity:1,duration:0.35,ease:'back.out(2.5)'},T.s6+0.9);
+tl.fromTo('#callbtn',{scale:1},{scale:1.18,duration:0.3,ease:'sine.inOut',yoyo:true,repeat:3},T.s6+1.8);
+tl.fromTo('#t6 span:nth-child(1)',{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:'power3.out'},T.s6+0.2);
+tl.fromTo('#t6 span:nth-child(2)',{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:'expo.out'},T.s6+1.5);
+
+/* S7: end card */
+tl.fromTo('#sc7',{opacity:0},{opacity:1,duration:0.35,ease:'power2.out'},T.s7);
+/* 3 beats; T.vo7 = when the last VO line starts (build begins just before it) */
+tl.fromTo('#c-head',{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:'power3.out'},T.s7+0.25);
+tl.fromTo('#c-sub',{opacity:0,y:24},{opacity:1,y:0,duration:0.5,ease:'power2.out'},T.vo7+1.2);
+tl.fromTo('#c-url',{opacity:0,y:40,scale:0.96},{opacity:1,y:0,scale:1,duration:0.55,ease:'expo.out'},T.vo7+2.1);
+
+window.__timelines = window.__timelines || {};
+window.__timelines['callcards-v2-ad-01'] = tl;
+</script>
+</div>
+</body>
+</html>

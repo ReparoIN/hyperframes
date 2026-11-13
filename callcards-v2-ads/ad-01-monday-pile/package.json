@@ -1,0 +1,9 @@
+{
+  "name": "callcards-v2-ad-01",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "hyperframes dev",
+    "check": "hyperframes lint",
+    "render": "hyperframes render"
+  }
+}
