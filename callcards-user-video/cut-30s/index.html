@@ -194,10 +194,10 @@ em{font-style:normal;color:#1F6F62}
 </style>
 </head>
 <body>
-<div id="stage" data-composition-id="callcards-user-video-30" data-start="0" data-width="1080" data-height="1920" data-duration="30.78" data-fps="30" style="position:absolute;inset:0;width:1080px;height:1920px">
+<div id="stage" data-composition-id="callcards-user-video-30" data-start="0" data-width="1080" data-height="1920" data-duration="31.4" data-fps="30" style="position:absolute;inset:0;width:1080px;height:1920px">
 
-<audio id="vo"    class="clip" data-from="s1" data-to="end" data-start="0" data-duration="30.78" data-track-index="8" src="assets/voiceover.mp3"></audio>
-<audio id="music" class="clip" data-from="s1" data-to="end" data-start="0" data-duration="30.78" data-track-index="9" src="assets/music-bed.mp3" data-volume="0.12"></audio>
+<audio id="vo"    class="clip" data-from="s1" data-to="end" data-start="0" data-duration="31.4" data-track-index="8" src="assets/voiceover.mp3"></audio>
+<audio id="music" class="clip" data-from="s1" data-to="end" data-start="0" data-duration="31.4" data-track-index="9" src="assets/music-bed.mp3" data-volume="0.12"></audio>
 
 <!-- ===== A0 (s1): one QR, then the whole booth ===== -->
 <div id="scA0" class="layer clip" data-from="s1" data-to="s2" data-extra="0.4" data-start="0" data-duration="4.4" data-track-index="5" style="z-index:1">
@@ -331,7 +331,7 @@ em{font-style:normal;color:#1F6F62}
 <p id="cap6b" class="cap sm clip" data-from="s3" data-to="s4" data-start="11" data-duration="6" data-track-index="4"><span>Every day you wait,</span><span>they remember you <em>less.</em></span></p>
 
 <!-- ===== F (s7): collect panel ===== -->
-<div id="scF" class="layer clip" data-from="s4" data-to="s5" data-extra="0.4" data-start="17" data-duration="8.4" data-track-index="7" style="z-index:6">
+<div id="scF" class="layer clip" data-from="s4" data-to="s5" data-extra="0.4" data-start="17" data-duration="9.02" data-track-index="7" style="z-index:6">
   <div id="panel">
     <div class="eyebrow" style="position:absolute;left:44px;top:40px">Collect their details</div>
     <figure class="src" id="f1" style="left:30px;top:110px"><div class="bcard" style="width:250px;font-size:15px"><b>Santos Foods</b>Maria Santos<br>maria@santosfoods.com</div><figcaption>Their business card</figcaption></figure>
@@ -345,20 +345,21 @@ em{font-style:normal;color:#1F6F62}
     <div id="f-leads"></div>
   </div></div>
 </div>
-<p id="cap7" class="cap clip" data-from="s4" data-to="s5" data-start="17" data-duration="8" data-track-index="3"><span>Business card.</span><span>Badge.</span><span>Paper form.</span><span><em>Booth form.</em></span></p>
+<p id="cap7" class="cap clip" data-from="s4" data-to="s5" data-start="17" data-duration="8.62" data-track-index="3"><span>Business card.</span><span>Badge.</span><span>Paper form.</span><span><em>Booth form.</em></span></p>
 
 <!-- ===== K (s12): one lead list ===== -->
-<div id="scK" class="layer clip" data-from="s4" data-to="s5" data-extra="0.4" data-start="17" data-duration="8.4" data-track-index="10" style="z-index:11">
+<div id="scK" class="layer clip" data-from="s4" data-to="s5" data-extra="0.4" data-start="17" data-duration="9.02" data-track-index="10" style="z-index:11">
   <div class="ph" style="left:240px;top:640px;width:600px;height:1220px"><div class="scr">
     <div class="apphd">Leads<small>Today</small></div>
     <div id="k-list" style="position:relative"></div>
     <div class="notch"></div>
   </div></div>
 </div>
-<p id="cap12" class="cap sm clip" data-from="s4" data-to="s5" data-start="17" data-duration="8" data-track-index="2"><span>One</span><span><em>lead list.</em></span></p>
+<p id="cap12" class="cap sm clip" data-from="s4" data-to="s5" data-start="17" data-duration="8.62" data-track-index="2"><span>One</span><span><em>lead list.</em></span></p>
+<p id="cap12b" class="cap sm clip" data-from="s4" data-to="s5" data-start="17" data-duration="8.62" data-track-index="4"><span>Follow up</span><span><em>the same day.</em></span></p>
 
 <!-- ===== L (s13): end card ===== -->
-<div id="endc" class="layer clip" data-from="s5" data-to="end" data-start="25" data-duration="5.78" data-track-index="11" style="z-index:12">
+<div id="endc" class="layer clip" data-from="s5" data-to="end" data-start="25.62" data-duration="5.78" data-track-index="11" style="z-index:12">
   <img id="e-qr" class="qr" src="assets/qr-callcards.svg">
   <div id="e-head">Leads ready<br><em>instantly.</em></div>
   <div id="e-sub">Make your <em>free</em> QR</div>
@@ -370,7 +371,7 @@ em{font-style:normal;color:#1F6F62}
 <script>
 /* Scene and VO times. Rewritten by ../sync-tts.py from measured TTS durations.
    sN = scene start, vN / eN = VO line N start / end. */
-const T = {"s1":0.0,"s2":4.0,"s3":11.0,"s4":17.0,"s5":25.0,"v1":0.5,"v2":4.25,"v3":11.25,"v4":17.25,"v5":25.6,"e1":2.59,"e2":10.18,"e3":16.22,"e4":23.99,"e5":28.78,"end":30.78}; /*TIMING*/
+const T = {"s1":0.0,"s2":4.0,"s3":11.0,"s4":17.0,"s5":25.62,"v1":0.5,"v2":4.25,"v3":11.25,"v4":17.25,"v5":26.22,"e1":2.59,"e2":10.18,"e3":16.22,"e4":26.02,"e5":29.4,"end":31.4}; /*TIMING*/
 const W = (n, f) => T['v'+n] + f * (T['e'+n] - T['v'+n]); // a point inside VO line n
 
 /* --- shared bits built in JS --- */
@@ -504,6 +505,11 @@ const tK = W(4,0.6);
 tl.to('#cap7',{opacity:0,duration:0.2},tK);
 fadeIn('#scK', tK);
 capIn('#cap12', tK+0.1, 0.4);
+gsap.set('#cap12b',{opacity:0});
+const tF = W(4,0.8);   /* "so you can follow up the same day" */
+tl.to('#cap12',{opacity:0,duration:0.2},tF);
+tl.set('#cap12b',{opacity:1},tF);
+tl.fromTo('#cap12b span',{opacity:0,y:30},{opacity:1,y:0,duration:0.4,stagger:0.35,ease:'power3.out'},tF);
 const rows = document.querySelectorAll('.k-r');
 const ROW_H = 122;
 rows.forEach(r => gsap.set(r,{position:'absolute',left:0,right:0,top:0}));

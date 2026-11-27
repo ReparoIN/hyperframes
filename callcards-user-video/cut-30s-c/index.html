@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>CallCards user video - One QR across your booth (30s cut, variant c)</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+/* Palette from expo landing-e (vuetify light theme): ink #1A1E22, jade #2A8C7A (text jade #1F6F62), surface-variant #EEF3F0, red #A3262A */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;background:#EEF3F0;color:#1A1E22}
+.layer{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#ffffff 0%,#EEF3F0 70%)}
+.abs{position:absolute}
+em{font-style:normal;color:#1F6F62}
+
+/* captions */
+.cap{position:absolute;left:70px;right:70px;top:190px;text-align:center;font-weight:800;font-size:82px;line-height:1.08;letter-spacing:-2px;color:#1A1E22;z-index:50}
+.cap span{display:block}
+.cap.sm{font-size:72px}
+
+/* phone */
+.ph{position:absolute;background:#1A1E22;border-radius:66px;box-shadow:0 30px 70px -20px rgba(26,30,34,.55)}
+.ph .scr{position:absolute;inset:16px;border-radius:52px;overflow:hidden;background:#fff}
+.sv{position:absolute;inset:0;background:#fff}
+.notch{position:absolute;left:50%;top:14px;width:120px;height:30px;margin-left:-60px;border-radius:15px;background:#1A1E22;z-index:9}
+
+/* qr */
+.qr{display:block;background:#fff;border-radius:6px;box-shadow:0 0 0 12px #fff}
+
+/* ---------- Scene A: hero morph (built at landing size, then zoomed) ---------- */
+#morph-pos{position:absolute;left:60px;top:640px;width:960px;height:768px}
+#morph{position:absolute;left:0;top:0;width:300px;height:240px;zoom:3.2}
+#morph > *{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.mbg{opacity:0;font-size:10px;color:#5b6168}
+.mbg b{color:#1A1E22}
+.m-card{width:230px;height:132px;transform:translateX(-52px);background:#fff;border-radius:8px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);display:grid;grid-template-columns:1fr 104px;align-items:center;padding:12px 14px;line-height:1.45}
+.m-tent,.m-stand{line-height:0}
+.m-banner{width:300px;height:150px;background:#2A8C7A;border-radius:4px;display:grid;grid-template-columns:1fr 112px 1fr;align-items:center;padding:10px;color:#e8f5f1;line-height:1.3}
+.m-banner b{color:#fff;font-size:13px}
+.m-banner .r{text-align:right}
+.m-phone{width:128px;height:236px;background:#1A1E22;border-radius:18px;padding:8px}
+.m-phone::after{content:"";display:block;height:100%;background:#fff;border-radius:11px}
+.m-laptop{width:232px;height:150px;background:#1A1E22;border-radius:9px 9px 2px 2px;padding:8px}
+.m-laptop::before{content:"";display:block;height:100%;background:#fff;border-radius:4px}
+.m-laptop::after{content:"";position:absolute;left:-24px;right:-24px;bottom:-9px;height:9px;background:#1A1E22;border-radius:0 0 9px 9px}
+#morph-qr{width:96px;height:96px;z-index:2;box-shadow:0 0 0 4px #fff;border-radius:4px}
+#where{position:absolute;left:0;right:0;top:1470px;text-align:center;font-size:58px;font-weight:700;color:#1F6F62;letter-spacing:-1px}
+
+/* ---------- visitor page (inside a phone) ---------- */
+.vp{padding:84px 34px 0}
+.vp .row{display:flex;gap:22px;align-items:center}
+.av{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:34px;background:rgba(42,140,122,.14);color:#1F6F62}
+.vp .nm{font-size:38px;font-weight:800;line-height:1.15}
+.vp .ro{font-size:24px;color:#5b6168}
+.soc{display:flex;gap:14px;margin-top:26px}
+.soc i{width:58px;height:58px;border-radius:50%;background:rgba(42,140,122,.14);color:#1F6F62;font-style:normal;font-weight:800;font-size:20px;display:grid;place-items:center}
+.savebtn{margin-top:26px;height:76px;border-radius:18px;border:3px solid #2A8C7A;color:#1F6F62;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
+.sect{margin-top:34px;font-size:20px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#5b6168}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tiles i{display:block;aspect-ratio:3/4;border-radius:12px;background:linear-gradient(160deg,rgba(42,140,122,.25),rgba(26,30,34,.08))}
+.field{display:block;margin-top:14px;height:68px;border:2px solid rgba(26,30,34,.16);border-radius:12px;padding:0 20px;line-height:64px;font-size:24px;color:rgba(26,30,34,.5)}
+.pill{display:inline-block;margin-top:18px;padding:14px 34px;border-radius:99px;background:#2A8C7A;color:#fff;font-weight:800;font-size:24px}
+
+/* camera view */
+.cam{background:#3a4146}
+.cam .vf{position:absolute;width:64px;height:64px;border:7px solid #fff}
+.camhint{position:absolute;left:0;right:0;bottom:70px;text-align:center;color:#fff;font-size:24px;font-weight:600;opacity:.85}
+.urlpill{position:absolute;left:40px;right:40px;top:90px;height:84px;border-radius:42px;background:#F5C542;display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px;font-weight:700;color:#1A1E22;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8}
+
+/* ---------- Scene C: hero flow ---------- */
+#c-qr{position:absolute;left:70px;top:1010px;width:270px;height:270px}
+#c-qr-lbl{position:absolute;left:70px;width:270px;top:1310px;text-align:center;font-size:30px;font-weight:700;color:#5b6168}
+#flow{position:absolute;left:350px;top:780px;width:130px;height:720px;overflow:visible}
+.flowline{fill:none;stroke:#2A8C7A;stroke-width:5;stroke-dasharray:14 14}
+.out{position:absolute;left:490px;width:540px}
+.out-h{font-size:36px;font-weight:800;margin-bottom:12px}
+.cut{background:#fff;border:2px solid rgba(26,30,34,.12);border-radius:22px;padding:22px;box-shadow:0 14px 34px -18px rgba(0,0,0,.4);font-size:24px}
+.cut .row{display:flex;gap:16px;align-items:center}
+.cut .av{width:70px;height:70px;font-size:26px}
+.cut .soc{margin-top:16px;gap:10px}
+.cut .soc i{width:44px;height:44px;font-size:16px}
+.cut .tiles{margin-top:12px}
+.cut .tiles i{aspect-ratio:4/3}
+.cut .field{height:54px;line-height:50px;margin-top:10px;font-size:22px}
+.cut .pill{margin-top:12px;padding:8px 24px;font-size:20px}
+.muted{color:#5b6168}
+
+/* contact sheet */
+#sheet{position:absolute;left:0;right:0;bottom:0;height:560px;background:#F4F5F6;border-radius:40px 40px 0 0;padding:40px 36px;box-shadow:0 -10px 40px rgba(0,0,0,.25);z-index:5}
+#sheet .grab{width:90px;height:10px;border-radius:5px;background:#c9cdd1;margin:0 auto 30px}
+#sheet .t{font-size:26px;font-weight:700;color:#5b6168;margin-bottom:22px}
+.okrow{display:flex;align-items:center;gap:18px;margin-top:28px;font-size:28px;font-weight:700;color:#1F6F62}
+.tick{width:52px;height:52px;border-radius:50%;background:#2A8C7A;display:grid;place-items:center;flex:none}
+.ring{position:absolute;width:120px;height:120px;border-radius:50%;border:6px solid #2A8C7A;opacity:0}
+
+/* ---------- Scene E: forty stalls + without timeline ---------- */
+#stalls{position:absolute;left:61px;top:660px;width:958px}
+.stall{position:absolute;width:104px;height:110px}
+.stall .aw{height:30px;border-radius:8px 8px 0 0}
+.stall .bd{height:80px;background:#fff;border:2px solid rgba(26,30,34,.12);border-top:none;border-radius:0 0 8px 8px}
+.stall.me .bd{border-color:#2A8C7A;border-width:4px}
+#walker{position:absolute;left:0;top:1360px;width:1080px;text-align:center;font-size:40px;font-weight:700;color:#5b6168}
+#tline{position:absolute;left:80px;right:80px;top:640px}
+#tline .lab{font-size:30px;font-weight:800;letter-spacing:3px;color:#A3262A;margin-bottom:22px}
+.day{background:rgba(229,72,77,.10);border-radius:24px;padding:30px 36px;margin-bottom:24px;font-size:40px;line-height:1.3}
+.day b{display:block;font-size:30px;margin-bottom:6px;color:#A3262A}
+.tarrow{height:46px;width:6px;background:rgba(163,38,42,.35);margin:-12px auto 12px}
+
+/* ---------- collect panel + sources ---------- */
+#panel{position:absolute;left:60px;right:60px;top:600px;bottom:-60px;background:#fff;border-radius:40px;box-shadow:0 20px 60px -30px rgba(0,0,0,.4)}
+.eyebrow{font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#1F6F62}
+.src{position:absolute;width:440px;height:300px;border-radius:26px;background:#EEF3F0;border:4px solid transparent;display:grid;place-items:center}
+.src figcaption{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:24px;font-weight:700;color:#5b6168}
+.bcard{background:#fff;border-radius:10px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);padding:16px 20px;font-size:17px;line-height:1.45;color:#5b6168;width:280px}
+.bcard b{display:block;color:#1A1E22;font-size:21px}
+.badge{width:140px;background:#fff;border-radius:12px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);overflow:hidden;text-align:center;font-size:15px;font-weight:700;padding-bottom:10px}
+.badge .st{background:#1A1E22;color:#fff;padding:6px 0;letter-spacing:2px;font-size:13px;margin-bottom:10px}
+.badge .qr{width:80px;height:80px;margin:0 auto 8px;box-shadow:none}
+.paper{background:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);padding:16px;width:170px}
+.paper b{display:block;font-size:16px;margin-bottom:10px}
+.paper i{display:block;height:5px;background:#c9d1cd;margin-bottom:12px}
+.trio{display:flex;align-items:flex-end;gap:14px}
+.dev{background:#1A1E22;padding:6px;border-radius:10px}
+.dev .s{background:#fff;border-radius:6px;height:100%;padding:8px;font-size:11px;font-weight:800}
+.dev .s i{display:block;height:9px;border:1.5px solid #c9d1cd;border-radius:3px;margin-top:6px}
+.dphone{width:62px;height:118px;border-radius:12px}
+.dtab{width:112px;height:146px}
+.dlap{width:150px;height:96px;border-radius:8px 8px 2px 2px}
+.dbase{height:8px;background:#1A1E22;margin:0 -16px;border-radius:0 0 6px 6px}
+#scanarrow{position:absolute;left:0;right:0;top:1372px;text-align:center}
+#scanarrow span{display:inline-block;padding:12px 34px;border-radius:99px;background:#2A8C7A;color:#fff;font-weight:800;font-size:28px;letter-spacing:1px}
+
+/* owner app screens */
+.apphd{height:150px;background:#1A1E22;color:#fff;padding:70px 34px 0;font-size:34px;font-weight:800;display:flex;justify-content:space-between}
+.apphd small{font-size:22px;color:#9aa3aa;font-weight:600;margin-top:8px}
+.qa{padding:26px 34px}
+.qa .l{font-size:19px;font-weight:800;letter-spacing:1.5px;color:#5b6168;text-transform:uppercase;margin-top:18px}
+.qa .v{height:64px;border-bottom:3px solid #d6dcd9;font-size:30px;font-weight:600;line-height:62px;white-space:nowrap;overflow:hidden}
+.qa .v span{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top}
+.btn{height:86px;border-radius:20px;background:#2A8C7A;color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:34px}
+.lead{display:flex;align-items:center;gap:18px;padding:24px 28px;border-bottom:2px solid #eef2f0;background:#fff}
+.lead .av{width:72px;height:72px;font-size:26px}
+.lead .tx{flex:1;min-width:0}
+.lead b{display:block;font-size:30px;white-space:nowrap}
+.lead span{display:block;font-size:22px;color:#5b6168;white-space:nowrap}
+.tag{flex:none;font-size:20px;font-weight:800;padding:6px 16px;border-radius:99px;background:rgba(42,140,122,.14);color:#1F6F62}
+.lead.new{background:#E3F2EE}
+.toast{position:absolute;left:24px;right:24px;bottom:40px;background:#1A1E22;color:#fff;border-radius:22px;padding:22px 26px;font-size:26px;font-weight:700;display:flex;align-items:center;gap:16px;z-index:6}
+
+/* handwriting */
+.hand{font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;color:#23408e}
+#bigsheet{position:absolute;left:140px;top:600px;width:800px;background:#fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);padding:30px 36px;transform:rotate(-2deg)}
+#bigsheet h4{font-size:30px;margin-bottom:6px}
+#bigsheet .sub{font-size:20px;color:#5b6168;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;border-top:2px solid #1A1E22}
+.grid div{border-bottom:2px solid #c9d1cd;padding:10px 8px;font-size:26px;height:62px;white-space:nowrap;overflow:hidden}
+.grid .h{font-family:'Segoe UI',sans-serif;font-size:18px;font-weight:800;color:#5b6168;text-transform:uppercase;letter-spacing:1px;height:44px}
+
+/* ---------- Scene A0: the whole booth ---------- */
+#a0-big{position:absolute;left:330px;top:890px;width:420px;height:420px;z-index:5}
+#booth{position:absolute;inset:0}
+.bq{position:absolute;background:#fff;border-radius:4px;box-shadow:0 0 0 6px #fff}
+#wall{position:absolute;left:60px;top:600px;width:960px;height:960px;background:#F7F9F8;border:3px solid #dfe5e2;border-radius:8px}
+#fascia{position:absolute;left:60px;top:600px;width:960px;height:64px;background:#1A1E22;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-radius:8px 8px 0 0}
+#floor{position:absolute;left:0;right:0;top:1560px;height:360px;background:linear-gradient(#e3e8e5,#EEF3F0)}
+#bn{position:absolute;left:330px;top:710px;width:620px;height:250px;background:#2A8C7A;border-radius:6px;color:#fff;padding:40px 36px;font-size:26px;line-height:1.35}
+#bn b{font-size:46px;display:block}
+#sd{position:absolute;left:100px;top:760px;width:200px;height:760px}
+#sd .p{position:absolute;inset:0 0 40px;background:#fff;border:2px solid #d5dbd8}
+#sd .h{height:80px;background:#2A8C7A;color:#fff;font-weight:800;font-size:26px;display:grid;place-items:center}
+#sd .f{position:absolute;left:-8px;right:-8px;bottom:22px;height:22px;background:#1A1E22;border-radius:4px}
+#tb{position:absolute;left:340px;top:1250px;width:640px;height:330px;background:#fff;border:3px solid #dfe5e2;border-radius:6px}
+#tb::after{content:"";position:absolute;left:0;right:0;top:70px;height:16px;background:#2A8C7A}
+#tent0{position:absolute;left:360px;top:1032px;line-height:0}
+#lap0{position:absolute;left:700px;top:1080px;width:250px;height:160px;background:#1A1E22;border-radius:10px 10px 2px 2px;padding:9px}
+#lap0 .s{background:#fff;height:100%;border-radius:4px}
+#lap0::after{content:"";position:absolute;left:-26px;right:-26px;bottom:-12px;height:12px;background:#1A1E22;border-radius:0 0 10px 10px}
+#bc0{position:absolute;left:400px;top:1370px;width:300px;height:170px;background:#fff;border-radius:10px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);padding:20px;font-size:18px;color:#5b6168;line-height:1.4;transform:rotate(-5deg)}
+#bc0 b{color:#1A1E22;font-size:22px}
+#ph0{position:absolute;left:770px;top:1320px;width:190px;height:360px;background:#1A1E22;border-radius:30px;padding:10px;transform:rotate(8deg)}
+#ph0 .s{background:#fff;height:100%;border-radius:22px}
+.lbl0{position:absolute;font-size:24px;font-weight:700;color:#1F6F62;background:#fff;border-radius:99px;padding:6px 18px;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);white-space:nowrap}
+
+/* end card */
+#endc{background:#fff}
+#e-qr{position:absolute;left:340px;top:560px;width:400px;height:400px}
+#e-head{position:absolute;left:0;right:0;top:1080px;text-align:center;font-size:104px;font-weight:800;letter-spacing:-3px;line-height:1.05}
+#e-url{position:absolute;left:0;right:0;top:1450px;text-align:center}
+#e-url .bar{display:inline-flex;align-items:baseline;gap:0;background:#EEF3F0;border-radius:20px;padding:26px 52px}
+#e-url .d{font-size:70px;font-weight:800;letter-spacing:-1px}
+#e-url .p{font-size:52px;font-weight:600;color:#94a0a8}
+#e-sub{position:absolute;left:0;right:0;top:1330px;text-align:center;font-size:56px;font-weight:700;color:#1A1E22}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="callcards-user-video-30c" data-start="0" data-width="1080" data-height="1920" data-duration="31.4" data-fps="30" style="position:absolute;inset:0;width:1080px;height:1920px">
+
+<audio id="vo"    class="clip" data-from="s1" data-to="end" data-start="0" data-duration="31.4" data-track-index="8" src="assets/voiceover.mp3"></audio>
+<audio id="music" class="clip" data-from="s1" data-to="end" data-start="0" data-duration="31.4" data-track-index="9" src="assets/music-bed.mp3" data-volume="0.12"></audio>
+
+<!-- ===== A0 (s1): one QR, then the whole booth ===== -->
+<div id="scA0" class="layer clip" data-from="s1" data-to="s2" data-extra="0.4" data-start="0" data-duration="4.4" data-track-index="5" style="z-index:1">
+  <div id="booth">
+    <div id="floor"></div>
+    <div id="wall"></div>
+    <div id="fascia"><span>LOOMCRAFT</span><span style="font-weight:600;color:#9aa3aa">Hall 3 · Stall B14</span></div>
+    <div id="bn"><b>Loomcraft</b>Cotton · Silk · Linen<br>Since 1992<img class="bq" id="q-bn" src="assets/qr-callcards.svg" style="left:410px;top:40px;width:170px;height:170px"></div>
+    <div id="sd"><div class="p"><div class="h">Loomcraft</div><div style="text-align:center;font-size:20px;font-weight:800;color:#2A8C7A;letter-spacing:2px;margin-top:40px">SCAN ME</div><img class="bq" id="q-sd" src="assets/qr-callcards.svg" style="left:30px;top:200px;width:140px;height:140px"></div><div class="f"></div></div>
+    <div id="tb"></div>
+    <div id="tent0"></div>
+    <div id="lap0"><div class="s"></div><img class="bq" id="q-lp" src="assets/qr-callcards.svg" style="left:82px;top:37px;width:86px;height:86px"></div>
+    <div id="bc0"><b>Loomcraft</b><br>Alex Carter<br>Sales Head<img class="bq" id="q-bc" src="assets/qr-callcards.svg" style="left:180px;top:30px;width:100px;height:100px"></div>
+    <div id="ph0"><div class="s"></div><img class="bq" id="q-ph" src="assets/qr-callcards.svg" style="left:35px;top:110px;width:120px;height:120px"></div>
+    <span class="lbl0" style="left:560px;top:975px">Banner</span>
+    <span class="lbl0" style="left:110px;top:1540px">Standee</span>
+    <span class="lbl0" style="left:380px;top:985px">Tent card</span>
+    <span class="lbl0" style="left:770px;top:1262px">Laptop</span>
+    <span class="lbl0" style="left:420px;top:1570px">Card</span>
+    <span class="lbl0" style="left:800px;top:1720px">Phone</span>
+  </div>
+  <img id="a0-big" class="qr" src="assets/qr-callcards.svg">
+</div>
+
+<!-- ===== A (s2): one QR, surfaces change under it ===== -->
+<div id="scA" class="layer" style="display:none">
+  <div id="morph-pos"><div id="morph">
+    <div class="mbg m-card" data-k="card"><span><b>Loomcraft</b><br>Alex Carter<br>Sales Head<br>alex@loomcraft.com</span><span></span></div>
+    <div class="mbg m-tent" data-k="tent">
+      <svg viewBox="-4 0 230 236" width="230" height="236">
+        <defs>
+          <linearGradient id="tf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f4f2"/></linearGradient>
+          <linearGradient id="ts" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#cfd6d2"/><stop offset="1" stop-color="#e4e9e6"/></linearGradient>
+          <radialGradient id="tsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="98" cy="210" rx="112" ry="12" fill="url(#tsh)"/>
+        <polygon points="40,22 8,198 26,208" fill="url(#ts)"/>
+        <polygon points="40,22 182,22 196,208 26,208" fill="url(#tf)" stroke="#d3dad6" stroke-width="1"/>
+        <line x1="40" y1="22" x2="182" y2="22" stroke="#b9c2bd" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="40,23 182,23 184,48 38,48" fill="#2A8C7A"/>
+        <text x="111" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Loomcraft</text>
+        <text x="111" y="185" text-anchor="middle" font-size="10" font-weight="600" fill="#1A1E22">Scan to save our card</text>
+        <text x="111" y="199" text-anchor="middle" font-size="8.5" fill="#5b6168">Hall 3 · Stall B14</text>
+      </svg>
+    </div>
+    <div class="mbg m-stand" data-k="stand">
+      <svg viewBox="0 0 150 244" width="150" height="244">
+        <ellipse cx="75" cy="236" rx="70" ry="6" fill="#000" opacity=".18"/>
+        <rect x="11" y="2" width="128" height="6" rx="3" fill="#1A1E22"/>
+        <rect x="15" y="6" width="120" height="208" fill="#fff" stroke="#d5dbd8"/>
+        <rect x="15" y="6" width="120" height="44" fill="#2A8C7A"/>
+        <text x="75" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Loomcraft</text>
+        <text x="75" y="65" text-anchor="middle" font-size="9" font-weight="700" fill="#2A8C7A" letter-spacing="1.5">SCAN ME</text>
+        <text x="75" y="184" text-anchor="middle" font-size="8.5" fill="#1A1E22">Card · Catalog · Enquiry</text>
+        <text x="75" y="200" text-anchor="middle" font-size="8" fill="#5b6168">Stall B14</text>
+        <rect x="9" y="212" width="132" height="12" rx="3" fill="#1A1E22"/>
+        <path d="M14 224 L6 232 M136 224 L144 232" stroke="#1A1E22" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="mbg m-banner" data-k="banner"><span><b>Loomcraft</b><br>Since 1992</span><span></span><span class="r">Hall 3<br>Stall B14</span></div>
+    <div class="mbg m-phone" data-k="phone"></div>
+    <div class="mbg m-laptop" data-k="laptop"></div>
+    <img id="morph-qr" src="assets/qr-callcards.svg">
+  </div></div>
+  <div id="where"></div>
+</div>
+<p id="cap1" class="cap clip" data-from="s1" data-to="s2" data-start="0" data-duration="4" data-track-index="2"><span>One QR across</span><span><em>your booth.</em></span></p>
+
+<!-- ===== B (s3): visitor scans with the normal camera ===== -->
+<div id="scB" class="layer clip" data-from="s2" data-to="s3" data-extra="0.4" data-start="4" data-duration="7.4" data-track-index="1" style="z-index:2">
+  <div class="ph" id="b-ph" style="left:280px;top:600px;width:520px;height:1100px"><div class="scr">
+    <div class="sv cam" id="b-cam">
+      <div style="position:absolute;left:62px;top:300px;line-height:0;zoom:1.6" id="b-tent"></div>
+      <div class="vf" style="left:120px;top:440px;border-right:none;border-bottom:none;border-radius:16px 0 0 0"></div>
+      <div class="vf" style="left:304px;top:440px;border-left:none;border-bottom:none;border-radius:0 16px 0 0"></div>
+      <div class="vf" style="left:120px;top:624px;border-right:none;border-top:none;border-radius:0 0 0 16px"></div>
+      <div class="vf" style="left:304px;top:624px;border-left:none;border-top:none;border-radius:0 0 16px 0"></div>
+      <div class="camhint">PHOTO</div>
+      <div class="urlpill" id="b-pill">call.cards <span style="font-weight:400">↗</span></div>
+    </div>
+    <div class="sv" id="b-page"></div>
+    <div class="notch"></div>
+  </div></div>
+</div>
+<p id="cap3" class="cap clip" data-from="s2" data-to="s3" data-start="4" data-duration="7" data-track-index="3"><span>No app <em>needed.</em></span></p>
+
+<!-- ===== C (s4): card, catalog, form (hero flow lines) ===== -->
+<div id="scC" class="layer clip" data-from="s2" data-to="s3" data-extra="0.4" data-start="4" data-duration="7.4" data-track-index="0" style="z-index:3">
+  <img id="c-qr" class="qr" src="assets/qr-callcards.svg">
+  <div id="c-qr-lbl">Scanned once</div>
+  <div class="ph" id="c-ph" style="left:280px;top:600px;width:520px;height:1100px"><div class="scr" id="c-scr">
+    <div class="sv" id="c-page" style="background:transparent"></div>
+    <div class="notch" id="c-notch"></div>
+  </div></div>
+  <svg id="flow" viewBox="0 0 130 720">
+    <defs>
+      <clipPath id="cl1"><rect id="r1" x="0" y="-20" width="0" height="760"/></clipPath>
+      <clipPath id="cl2"><rect id="r2" x="0" y="-20" width="0" height="760"/></clipPath>
+      <clipPath id="cl3"><rect id="r3" x="0" y="-20" width="0" height="760"/></clipPath>
+    </defs>
+    <path class="flowline" clip-path="url(#cl1)" d="M0 360 C 65 360, 65 60, 130 60"/>
+    <path class="flowline" clip-path="url(#cl2)" d="M0 360 L 130 360"/>
+    <path class="flowline" clip-path="url(#cl3)" d="M0 360 C 65 360, 65 660, 130 660"/>
+  </svg>
+  <div class="out" id="o1" style="top:690px">
+    <div class="out-h">Your card</div>
+    <div class="cut"><div class="row"><span class="av">AC</span><div><b style="font-size:28px">Alex Carter</b><br><span class="muted">Sales Head · Loomcraft</span></div></div>
+      <div class="soc"><i>in</i><i>ig</i><i>f</i><i>▶</i><i>www</i></div></div>
+  </div>
+  <div class="out" id="o2" style="top:1010px">
+    <div class="out-h">Your catalog</div>
+    <div class="cut"><b>Product catalog · 12 pages</b><div class="tiles"><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="out" id="o3" style="top:1330px">
+    <div class="out-h">Your lead form</div>
+    <div class="cut"><b>Share your details</b><span class="field">Name</span><span class="field">Phone</span><span class="pill">Submit</span></div>
+  </div>
+</div>
+<p id="cap4" class="cap clip" data-from="s2" data-to="s3" data-start="4" data-duration="7" data-track-index="4"><span>Card.</span><span>Catalog.</span><span><em>Form.</em></span></p>
+
+<!-- ===== E (s6): forty stalls, then the "without" timeline ===== -->
+<div id="scE" class="layer clip" data-from="s3" data-to="s4" data-extra="0.4" data-start="11" data-duration="6.4" data-track-index="6" style="z-index:5">
+  <div id="stalls"></div>
+  <div id="walker">Hall 1 → Hall 6</div>
+  <div id="tline">
+    <div class="lab">WITHOUT CALLCARDS</div>
+    <div class="day" id="d1"><b>Expo day</b>They like your product and take your card.</div>
+    <div class="tarrow"></div>
+    <div class="day" id="d2"><b>Day 3</b>You're still typing business cards.</div>
+    <div class="tarrow"></div>
+    <div class="day" id="d3"><b>Day 7</b>You call. <span id="which">“Which company?”</span></div>
+  </div>
+</div>
+<p id="cap6a" class="cap clip" data-from="s3" data-to="s4" data-start="11" data-duration="6" data-track-index="2"><span><em>40</em> stalls a day.</span></p>
+<p id="cap6b" class="cap sm clip" data-from="s3" data-to="s4" data-start="11" data-duration="6" data-track-index="4"><span>Every day you wait,</span><span>they remember you <em>less.</em></span></p>
+
+<!-- ===== F (s7): collect panel ===== -->
+<div id="scF" class="layer clip" data-from="s4" data-to="s5" data-extra="0.4" data-start="17" data-duration="9.02" data-track-index="7" style="z-index:6">
+  <div id="panel">
+    <div class="eyebrow" style="position:absolute;left:44px;top:40px">Collect their details</div>
+    <figure class="src" id="f1" style="left:30px;top:110px"><div class="bcard" style="width:250px;font-size:15px"><b>Santos Foods</b>Maria Santos<br>maria@santosfoods.com</div><figcaption>Their business card</figcaption></figure>
+    <figure class="src" id="f2" style="left:490px;top:110px"><div class="badge" style="width:120px;margin-top:-30px"><div class="st">VISITOR</div><img class="qr" style="width:64px;height:64px" src="assets/qr-callcards.svg">James O.</div><figcaption>Badge with a contact QR</figcaption></figure>
+    <figure class="src" id="f3" style="left:30px;top:440px"><div class="paper" style="margin-top:-30px"><b>Visitor form</b><i></i><i></i><i></i><i></i></div><figcaption>Printed lead form</figcaption></figure>
+    <figure class="src" id="f4" style="left:490px;top:440px"><div class="trio" style="margin-top:-36px;zoom:.8"><div class="dev dphone"><div class="s">Booth form<i></i><i></i></div></div><div class="dev dtab"><div class="s">Booth form<i></i><i></i><i></i></div></div><div><div class="dev dlap"><div class="s">Booth form<i></i><i></i></div></div><div class="dbase"></div></div></div><figcaption>Booth form on your devices</figcaption></figure>
+  </div>
+  <div id="scanarrow"><span id="f-arrow">scan ↓</span></div>
+  <div class="ph" id="f-ph" style="left:360px;top:1470px;width:360px;height:700px;border-radius:50px"><div class="scr" style="border-radius:38px;inset:12px">
+    <div class="apphd" style="height:110px;padding-top:44px;font-size:28px">Leads</div>
+    <div id="f-leads"></div>
+  </div></div>
+</div>
+<p id="cap7" class="cap clip" data-from="s4" data-to="s5" data-start="17" data-duration="8.62" data-track-index="3"><span>Business card.</span><span>Badge.</span><span>Paper form.</span><span><em>Booth form.</em></span></p>
+
+<!-- ===== K (s12): one lead list ===== -->
+<div id="scK" class="layer clip" data-from="s4" data-to="s5" data-extra="0.4" data-start="17" data-duration="9.02" data-track-index="10" style="z-index:11">
+  <div class="ph" style="left:240px;top:640px;width:600px;height:1220px"><div class="scr">
+    <div class="apphd">Leads<small>Today</small></div>
+    <div id="k-list" style="position:relative"></div>
+    <div class="notch"></div>
+  </div></div>
+</div>
+<p id="cap12" class="cap sm clip" data-from="s4" data-to="s5" data-start="17" data-duration="8.62" data-track-index="2"><span>One</span><span><em>lead list.</em></span></p>
+<p id="cap12b" class="cap sm clip" data-from="s4" data-to="s5" data-start="17" data-duration="8.62" data-track-index="4"><span>Follow up</span><span><em>the same day.</em></span></p>
+
+<!-- ===== L (s13): end card ===== -->
+<div id="endc" class="layer clip" data-from="s5" data-to="end" data-start="25.62" data-duration="5.78" data-track-index="11" style="z-index:12">
+  <img id="e-qr" class="qr" src="assets/qr-callcards.svg">
+  <div id="e-head">Leads ready<br><em>instantly.</em></div>
+  <div id="e-sub">Make your <em>free</em> QR</div>
+  <div id="e-url"><div class="bar"><span class="p">https://</span><span class="d">call.cards</span></div></div>
+</div>
+
+<img id="watermark" src="assets/cc-light.png" style="position:absolute;bottom:48px;right:48px;width:128px;opacity:0.55;pointer-events:none;z-index:100">
+
+<script>
+/* Scene and VO times. Rewritten by ../sync-tts.py from measured TTS durations.
+   sN = scene start, vN / eN = VO line N start / end. */
+const T = {"s1":0.0,"s2":4.0,"s3":11.0,"s4":17.0,"s5":25.62,"v1":0.5,"v2":4.25,"v3":11.25,"v4":17.25,"v5":26.22,"e1":2.59,"e2":10.18,"e3":16.22,"e4":26.02,"e5":29.4,"end":31.4}; /*TIMING*/
+const W = (n, f) => T['v'+n] + f * (T['e'+n] - T['v'+n]); // a point inside VO line n
+
+/* --- shared bits built in JS --- */
+const QR = 'assets/qr-callcards.svg';
+const TICK = '<svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function visitorPage(withSave){
+  return `<div class="vp">
+    <div class="row"><span class="av">AC</span><div><div class="nm">Alex Carter</div><div class="ro">Sales Head · Loomcraft</div></div></div>
+    <div class="soc"><i>in</i><i>ig</i><i>f</i><i>▶</i><i>www</i></div>
+    ${withSave ? '<div class="savebtn" id="d-save">Save contact</div>' : ''}
+    <div class="sect">Catalog</div>
+    <div class="tiles"><i></i><i></i><i></i></div>
+    <div class="sect">Leave your details</div>
+    <span class="field">Name</span><span class="field">Phone</span>
+    <span class="pill">Submit</span></div>`;
+}
+document.getElementById('b-page').innerHTML = visitorPage(false);
+// same page as the scan shot, split into the three parts that move out
+document.getElementById('c-page').innerHTML = `<div class="vp">
+  <div id="cg1"><div class="row"><span class="av">AC</span><div><div class="nm">Alex Carter</div><div class="ro">Sales Head · Loomcraft</div></div></div>
+    <div class="soc"><i>in</i><i>ig</i><i>f</i><i>▶</i><i>www</i></div></div>
+  <div id="cg2"><div class="sect">Catalog</div><div class="tiles"><i></i><i></i><i></i></div></div>
+  <div id="cg3"><div class="sect">Leave your details</div><span class="field">Name</span><span class="field">Phone</span><span class="pill">Submit</span></div></div>`;
+// tent card art inside the camera view = same SVG as the morph, plus the QR
+document.getElementById('b-tent').innerHTML = document.querySelector('.m-tent').innerHTML +
+  `<img src="${QR}" style="position:absolute;left:67px;top:70px;width:96px;height:96px;box-shadow:0 0 0 4px #fff">`;
+document.getElementById('b-tent').style.position = 'absolute';
+
+function lead(init, name, co, tag, cls){
+  return `<div class="lead ${cls||''}"><span class="av">${init}</span><div class="tx"><b>${name}</b><span>${co}</span></div><span class="tag">${tag}</span></div>`;
+}
+document.getElementById('f-leads').innerHTML =
+  lead('CW','Chen Wei','Wei Packaging','Form') + lead('SA','Sara Ahmed','Ahmed Trading','Card');
+document.querySelectorAll('#f-leads .lead').forEach(e => { e.style.zoom = .7; });
+const K_ROWS = [
+  ['TB','Tom Becker','Becker GmbH · Berlin','Booth form'],
+  ['PN','Priya Nair','Nair Exports · Mumbai','Paper form'],
+  ['JO','James Okafor','Okafor Trading · Lagos','Badge'],
+  ['MS','Maria Santos','Santos Foods · Lisbon','Card'],
+  ['CW','Chen Wei','Wei Packaging · Singapore','Form'],
+  ['SA','Sara Ahmed','Ahmed Trading · Dubai','Card'],
+];
+document.getElementById('k-list').innerHTML = K_ROWS.map((r,i) => lead(r[0],r[1],r[2],r[3], i===0?'new k-r':'k-r')).join('');
+
+/* forty stalls, ours highlighted */
+const COLS = ['#2A8C7A','#E5484D','#D4930D','#5C6B70','#3E63DD','#8E4EC6','#30A46C','#1A1E22'];
+const stalls = document.getElementById('stalls');
+for (let i = 0; i < 40; i++) {
+  const r = Math.floor(i/8), c = i%8;
+  const el = document.createElement('div');
+  el.className = 'stall' + (i === 19 ? ' me' : '');
+  el.style.left = (c*122) + 'px'; el.style.top = (r*128) + 'px';
+  el.innerHTML = `<div class="aw" style="background:${COLS[(i*5+r)%8]}"></div><div class="bd"></div>`;
+  stalls.appendChild(el);
+}
+
+/* --- initial states --- */
+gsap.set('.mbg',{opacity:0});
+gsap.set('#b-pill',{y:-200,opacity:0});
+gsap.set('#b-page',{opacity:0});
+gsap.set(['#o1','#o2','#o3'],{opacity:0,x:40});
+gsap.set('#tline',{opacity:0});
+gsap.set('#cap6b',{opacity:0});
+gsap.set(document.getElementById('music'),{volume:0.12});
+
+const tl = gsap.timeline({paused:true});
+const fadeIn = (sel, t) => tl.fromTo(sel,{opacity:0},{opacity:1,duration:0.35,ease:'power2.out'},t);
+const capIn = (id, t, step) => {
+  const spans = document.querySelectorAll(id+' span');
+  spans.forEach((s,i)=> tl.fromTo(s,{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:'power3.out'},t + i*(step||0.35)));
+};
+
+/* C (variant c): hard cut from the scan shot; the phone frame and screen fade away, leaving the
+   page's three parts floating. Then all three move and grow into their cards on the right at
+   once, with the dashed lines from the QR. As the VO names each part, its card zooms a little
+   and gets a jade outline. */
+function sceneC(t0, times, dashDur){
+  const PH = {l:280+40, t:600}, IN = 16;   // +40: the page drifts right as the frame fades
+  const tMove = t0 + 0.55;
+  tl.fromTo('#scC',{opacity:0},{opacity:1,duration:0.01},t0);
+  gsap.set(['#c-qr','#c-qr-lbl'],{opacity:0});
+  tl.to('#c-ph',{backgroundColor:'rgba(26,30,34,0)',boxShadow:'0 30px 70px -20px rgba(26,30,34,0)',duration:0.45,ease:'power2.out'},t0+0.05);
+  tl.to('#c-scr',{backgroundColor:'rgba(255,255,255,0)',duration:0.45,ease:'power2.out'},t0+0.05);
+  tl.to('#c-notch',{opacity:0,duration:0.3},t0+0.05);
+  tl.to('#c-ph',{x:40,duration:0.45,ease:'power2.inOut'},t0+0.05);
+  tl.fromTo('#c-qr',{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.45,ease:'back.out(1.7)'},tMove+0.2);
+  tl.to('#c-qr-lbl',{opacity:1,duration:0.3},tMove+0.4);
+  ['#o1','#o2','#o3'].forEach((o,i)=>{
+    const g = document.getElementById('cg'+(i+1));
+    const gx = PH.l+IN+g.offsetLeft+g.offsetWidth/2, gy = PH.t+IN+g.offsetTop+g.offsetHeight/2;
+    const el = document.querySelector(o);
+    const cx = el.offsetLeft+el.offsetWidth/2, cy = el.offsetTop+el.offsetHeight/2;
+    const k = g.offsetWidth/el.offsetWidth;
+    // all three together
+    tl.to(g,{x:(cx-gx)*0.35,y:(cy-gy)*0.35,opacity:0,duration:0.3,ease:'power2.in'},tMove);
+    tl.fromTo(o,{x:gx-cx,y:gy-cy,scale:k,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:0.7,ease:'power3.out'},tMove+0.05);
+    tl.to('#r'+(i+1),{attr:{width:130},duration:0.45,ease:'power2.out'},tMove+0.45);
+    // then one at a time with the VO
+    const t = Math.max(times[i], tMove+0.8);
+    const cut = el.querySelector('.cut');
+    tl.to(el,{scale:1.06,duration:0.25,ease:'power2.out',yoyo:true,repeat:1,repeatDelay:0.5},t);
+    tl.to(cut,{borderColor:'#2A8C7A',boxShadow:'0 0 0 4px rgba(42,140,122,.25), 0 14px 34px -18px rgba(0,0,0,.4)',duration:0.2,yoyo:true,repeat:1,repeatDelay:0.6},t);
+    tl.fromTo(`#cap4 span:nth-child(${i+1})`,{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:'power3.out'},t);
+  });
+  tl.fromTo('.flowline',{strokeDashoffset:0},{strokeDashoffset:-28*Math.round(dashDur*2.5),duration:dashDur,ease:'none'},t0);
+}
+
+/* ===== 30s cut timeline (generated by make-cut-30s.py) ===== */
+
+/* 1: one QR, then the whole booth */
+document.getElementById('tent0').innerHTML = document.querySelector('.m-tent').innerHTML +
+  '<img class="bq" src="assets/qr-callcards.svg" style="left:67px;top:70px;width:96px;height:96px">';
+gsap.set('#booth',{opacity:0});
+tl.fromTo('#a0-big',{scale:0.5,opacity:0},{scale:1,opacity:1,duration:0.45,ease:'back.out(1.7)'},0.2);
+const tBooth = W(1,0.42);
+const BQ = {x:330+410+85, y:710+40+85};   // banner QR centre
+tl.to('#a0-big',{x:BQ.x-540, y:BQ.y-1100, scale:170/420, duration:0.55, ease:'power3.inOut'},tBooth);
+tl.fromTo('#booth',{opacity:0,scale:1.25,transformOrigin:BQ.x+'px '+BQ.y+'px'},{opacity:1,scale:1,duration:0.8,ease:'power3.out'},tBooth+0.25);
+tl.set('#a0-big',{opacity:0},tBooth+0.7);
+tl.fromTo(['#q-sd','#tent0 .bq','#q-lp','#q-bc','#q-ph'],{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,stagger:0.12,ease:'back.out(2.2)'},tBooth+0.6);
+tl.fromTo('.lbl0',{opacity:0,y:10},{opacity:1,y:0,duration:0.25,stagger:0.1},tBooth+1.2);
+capIn('#cap1', T.v1, 0.7);
+
+/* 2a: "Visitors scan once. No app." */
+fadeIn('#scB', T.s2);
+tl.fromTo('#b-ph',{y:500},{y:0,duration:0.5,ease:'power3.out'},T.s2);
+tl.to('#b-pill',{y:0,opacity:1,duration:0.35,ease:'back.out(1.8)'},W(2,0.08));
+tl.to('#b-pill',{scale:0.94,duration:0.1,yoyo:true,repeat:1},W(2,0.15));
+tl.to('#b-page',{opacity:1,duration:0.25},W(2,0.18));
+capIn('#cap3', W(2,0.17));
+/* 2b (variant b): "They get your card, your catalog and a form ..." */
+const tC = W(2,0.29);
+tl.to('#cap3',{opacity:0,duration:0.2},tC);
+sceneC(tC, [Math.max(W(2,0.36), tC+0.6), W(2,0.58), W(2,0.74)], T.s3-tC+0.4);
+
+/* 3: forty stalls, then the without timeline */
+fadeIn('#scE', T.s3);
+tl.fromTo('.stall',{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.25,stagger:0.025,ease:'back.out(2)'},W(3,0.02));
+tl.fromTo('#walker',{opacity:0},{opacity:1,duration:0.3},W(3,0.15));
+tl.fromTo('.stall.me',{boxShadow:'0 0 0 0 rgba(42,140,122,0)'},{boxShadow:'0 0 0 14px rgba(42,140,122,.35)',duration:0.35,yoyo:true,repeat:1},W(3,0.3));
+capIn('#cap6a', W(3,0.2));
+const tSwap = W(3,0.47);
+tl.to(['#stalls','#walker','#cap6a'],{opacity:0,y:-40,duration:0.3,ease:'power2.in'},tSwap);
+tl.to('#tline',{opacity:1,duration:0.3},tSwap+0.15);
+tl.fromTo('#cap6b',{opacity:0,y:30},{opacity:1,y:0,duration:0.4},tSwap+0.15);
+tl.fromTo('#d1',{opacity:0,x:-40},{opacity:1,x:0,duration:0.3},tSwap+0.2);
+tl.fromTo('#d2',{opacity:0,x:-40},{opacity:1,x:0,duration:0.3},tSwap+0.6);
+tl.fromTo('#d3',{opacity:0,x:-40},{opacity:1,x:0,duration:0.3},tSwap+1.0);
+tl.to('#d1',{opacity:0.75,duration:0.8},tSwap+1.2);
+tl.to('#d2',{opacity:0.55,duration:0.8},tSwap+1.4);
+tl.to('#which',{opacity:0,filter:'blur(8px)',duration:1.0,ease:'power1.in'},tSwap+1.6);
+
+/* 4a: "Scan their business card, badge or paper form. Or use your booth form." */
+fadeIn('#scF', T.s4);
+tl.fromTo('#panel',{y:80},{y:0,duration:0.45,ease:'power3.out'},T.s4);
+tl.fromTo('#f-ph',{y:300},{y:0,duration:0.45,ease:'power3.out'},T.s4+0.2);
+tl.fromTo('#f-arrow',{scale:1},{scale:1.12,duration:0.3,yoyo:true,repeat:7,ease:'sine.inOut'},T.s4+0.5);
+[['#f1',0.05],['#f2',0.2],['#f3',0.29],['#f4',0.45]].forEach(([f,w],i)=>{
+  tl.fromTo(f,{opacity:0,scale:0.9},{opacity:1,scale:1,duration:0.25,ease:'back.out(1.8)'},T.s4+0.15+i*0.1);
+  tl.to(f,{borderColor:'#2A8C7A',duration:0.15,yoyo:true,repeat:1,repeatDelay:0.35},W(4,w));
+  tl.fromTo(`#cap7 span:nth-child(${i+1})`,{opacity:0,y:30},{opacity:1,y:0,duration:0.35,ease:'power3.out'},W(4,w));
+});
+/* 4b: "It all lands in one list on your phone." */
+const tK = W(4,0.6);
+tl.to('#cap7',{opacity:0,duration:0.2},tK);
+fadeIn('#scK', tK);
+capIn('#cap12', tK+0.1, 0.4);
+gsap.set('#cap12b',{opacity:0});
+const tF = W(4,0.8);   /* "so you can follow up the same day" */
+tl.to('#cap12',{opacity:0,duration:0.2},tF);
+tl.set('#cap12b',{opacity:1},tF);
+tl.fromTo('#cap12b span',{opacity:0,y:30},{opacity:1,y:0,duration:0.4,stagger:0.35,ease:'power3.out'},tF);
+const rows = document.querySelectorAll('.k-r');
+const ROW_H = 122;
+rows.forEach(r => gsap.set(r,{position:'absolute',left:0,right:0,top:0}));
+gsap.set([rows[0],rows[1],rows[2],rows[3]],{opacity:0});
+gsap.set(rows[4],{top:0}); gsap.set(rows[5],{top:ROW_H});
+let visible = [4,5];
+[3,2,1,0].forEach((ri,k)=>{
+  const t = tK + 0.3 + k*0.4;
+  visible.forEach((j,slot)=> tl.to(rows[j],{top:(slot+1)*ROW_H,duration:0.25,ease:'power2.out'},t-0.05));
+  tl.fromTo(rows[ri],{opacity:0,x:-80},{opacity:1,x:0,duration:0.3,ease:'back.out(1.6)'},t);
+  visible = [ri, ...visible];
+});
+[1,2,3].forEach(i => rows[i].classList.remove('new'));
+
+/* 5: end card */
+fadeIn('#endc', T.s5);
+tl.fromTo('#e-qr',{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.5,ease:'back.out(1.7)'},T.s5+0.1);
+tl.fromTo('#e-head',{opacity:0,y:40},{opacity:1,y:0,duration:0.5,ease:'power3.out'},T.v5);
+tl.fromTo('#e-sub',{opacity:0},{opacity:1,duration:0.4},W(5,0.5));
+tl.fromTo('#e-url',{opacity:0,y:40},{opacity:1,y:0,duration:0.5,ease:'expo.out'},W(5,0.62));
+
+/* hard visibility window for every timed element (captions otherwise linger) */
+document.querySelectorAll('[data-from]').forEach(el => {
+  if (el.tagName === 'AUDIO') return;
+  const a = T[el.dataset.from];
+  const b = Math.min(T[el.dataset.to || 'end'] + (parseFloat(el.dataset.extra) || 0), T.end);
+  tl.set(el, {visibility:'hidden'}, 0);
+  tl.set(el, {visibility:'visible'}, a);
+  if (b < T.end) tl.set(el, {visibility:'hidden'}, b);
+});
+
+window.__timelines = window.__timelines || {};
+window.__timelines['callcards-user-video-30c'] = tl;
+</script>
+</div>
+</body>
+</html>

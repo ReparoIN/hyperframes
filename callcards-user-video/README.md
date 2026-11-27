@@ -6,8 +6,10 @@ Faceless, 9:16, TTS voiceover, all motion graphics rebuilt from the `expo` landi
 
 | File | What it is |
 |---|---|
-| `main-60s/` | 60 s version (13 VO lines, 13 scenes) |
-| `cut-30s/` | 30 s cut, **generated** from `main-60s/index.html` by `make-cut-30s.py`. Don't edit it by hand |
+| `main-60s/` | 60 s version A (13 VO lines, 13 scenes) |
+| `main-60s-c/` | **60 s version C, the winner (2026-11-27).** Same as A except 0:12-0:20: the scan shot's phone frame fades, the card, catalog and form move into the split view together, then each zooms with a jade outline as the VO names it |
+| `main-60s-b/` | 60 s version B (kept for reference): the phone shrinks to the left in place of the QR and the parts fly out of it one by one |
+| `cut-30s/`, `cut-30s-b/`, `cut-30s-c/` | 30 s cuts, **generated** from the matching 60 s file by `make-cut-30s.py` (`-b`, `-c`). Don't edit them by hand |
 | `sync-tts.py` | Slot-aligned Kokoro TTS per `[MM:SS-MM:SS]` line, cached in `assets/lines/`. Writes `voiceover.mp3`, `music-bed.mp3`, `timing.json`, and retimes every `data-from`/`data-to` clip in `index.html` |
 | `make-cut-30s.py` | Rebuilds `cut-30s/index.html` from the 60 s file |
 | `render-user-video.sh` | TTS + render. `bash callcards-user-video/render-user-video.sh [main-60s\|cut-30s] [--hq]` |
@@ -15,13 +17,13 @@ Faceless, 9:16, TTS voiceover, all motion graphics rebuilt from the `expo` landi
 
 Each project folder is self-contained (`assets/gsap.min.js`, QR, logo): HyperFrames `snapshot` and `render` don't serve files outside the project folder.
 
-Outputs: `renders/draft/callcards-user-video/main-60s.mp4` (61.6 s) and `cut-30s.mp4` (30.8 s).
+Outputs: `renders/draft/callcards-user-video/main-60s[-b|-c].mp4` (62.2 s) and `cut-30s[-b|-c].mp4` (31.4 s). Use the `-c` files.
 
 ## Re-run (from `hyperframes/`)
 
 ```bash
 bash callcards-user-video/render-user-video.sh main-60s       # after editing main-60s
-python callcards-user-video/make-cut-30s.py                    # then regenerate the cut
+python callcards-user-video/make-cut-30s.py -c                 # then regenerate the cut (no flag = A, -b = B)
 bash callcards-user-video/render-user-video.sh cut-30s
 ```
 Add `--hq` for full quality. To check frames without rendering:
@@ -31,6 +33,7 @@ Add `--hq` for full quality. To check frames without rendering:
 
 - Opening: no fast morph cycle. A single QR on "One QR.", then it lands on the banner and the whole booth appears with the same QR on every surface.
 - 0:20 "save your contact in one tap" is now "And your card stays in their CallCards list, to find after the expo." No "any time": for a visitor who isn't signed in, the list is probably on that phone only.
+- Payoff line: "Follow up the same day, while they still remember you." (30 s: "so you can follow up the same day"). The owner is always the one who follows up.
 - End card: "Leads ready instantly." / "Make your **free** QR" / `https://call.cards`. No Free chip.
 
 ## Made-up details (review)

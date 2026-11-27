@@ -6,7 +6,8 @@ The 30s cut reuses the 60s scenes (same CSS, markup and JS helpers), drops the
 scenes it doesn't need, remaps clip timing to the cut's 5 VO lines, and swaps in
 its own GSAP timeline. Re-run after changing main-60s, then run sync-tts.py:
 
-  python callcards-user-video/make-cut-30s.py
+  python callcards-user-video/make-cut-30s.py        # main-60s   -> cut-30s
+  python callcards-user-video/make-cut-30s.py -b     # main-60s-b -> cut-30s-b
   bash callcards-user-video/render-user-video.sh cut-30s
 
 Cut scenes (VO line -> visuals):
@@ -14,10 +15,11 @@ Cut scenes (VO line -> visuals):
   3 forty stalls + without timeline (E) | 4 collect panel (F) then lead list (K)
   5 end card (L)
 """
-import os, re
+import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-src = open(os.path.join(HERE, "main-60s", "index.html"), encoding="utf-8").read()
+SUF = sys.argv[1] if len(sys.argv) > 1 else ""   # "" or "-b"
+src = open(os.path.join(HERE, "main-60s" + SUF, "index.html"), encoding="utf-8").read()
 s = src
 
 
@@ -44,7 +46,7 @@ MAP = {
     "scC": ("s2", "s3", 0), "cap4": ("s2", "s3", 4),
     "scE": ("s3", "s4", 6), "cap6a": ("s3", "s4", 2), "cap6b": ("s3", "s4", 4),
     "scF": ("s4", "s5", 7), "cap7": ("s4", "s5", 3),
-    "scK": ("s4", "s5", 10), "cap12": ("s4", "s5", 2),
+    "scK": ("s4", "s5", 10), "cap12": ("s4", "s5", 2), "cap12b": ("s4", "s5", 4),
     "endc": ("s5", "end", 11),
 }
 
@@ -69,9 +71,11 @@ s = re.sub(r'(<p id="cap7" class=")cap(")', r'\1cap sm\2', s)
 s = re.sub(r'(<p id="cap7"[^>]*>).*?</p>', r'\1<span>Business card.</span><span>Badge.</span><span>Paper form.</span><span><em>Booth form.</em></span></p>', s)
 s = re.sub(r'(<p id="cap12" class=")cap sm(")', r'\1cap\2', s)
 s = re.sub(r'(<p id="cap12"[^>]*>).*?</p>', r'\1<span>One</span><span><em>lead list.</em></span></p>', s)
+s = re.sub(r'(<p id="cap12b"[^>]*>).*?</p>', r'\1<span>Follow up</span><span><em>the same day.</em></span></p>', s)
 
 # 5. ids, title
 s = s.replace("callcards-user-video-60", "callcards-user-video-30")
+s = re.sub(r"<title>(.*?) \(60s(.*?)\)</title>", r"<title>\1 (30s cut\2)</title>", s)
 s = s.replace("<title>CallCards user video - One QR across your booth (60s)</title>",
               "<title>CallCards user video - One QR across your booth (30s cut)</title>")
 
@@ -148,6 +152,11 @@ const tK = W(4,0.6);
 tl.to('#cap7',{opacity:0,duration:0.2},tK);
 fadeIn('#scK', tK);
 capIn('#cap12', tK+0.1, 0.4);
+gsap.set('#cap12b',{opacity:0});
+const tF = W(4,0.8);   /* "so you can follow up the same day" */
+tl.to('#cap12',{opacity:0,duration:0.2},tF);
+tl.set('#cap12b',{opacity:1},tF);
+tl.fromTo('#cap12b span',{opacity:0,y:30},{opacity:1,y:0,duration:0.4,stagger:0.35,ease:'power3.out'},tF);
 const rows = document.querySelectorAll('.k-r');
 const ROW_H = 122;
 rows.forEach(r => gsap.set(r,{position:'absolute',left:0,right:0,top:0}));
@@ -170,11 +179,19 @@ tl.fromTo('#e-sub',{opacity:0},{opacity:1,duration:0.4},W(5,0.5));
 tl.fromTo('#e-url',{opacity:0,y:40},{opacity:1,y:0,duration:0.5,ease:'expo.out'},W(5,0.62));
 
 """
+if "function sceneC(" in s:   # variant b: parts fly out of the phone
+    c0 = TIMELINE.index("/* 2b:"); c1 = TIMELINE.index("/* 3:")
+    TIMELINE = TIMELINE[:c0] + """/* 2b (variant b): "They get your card, your catalog and a form ..." */
+const tC = W(2,0.29);
+tl.to('#cap3',{opacity:0,duration:0.2},tC);
+sceneC(tC, [Math.max(W(2,0.36), tC+0.6), W(2,0.58), W(2,0.74)], T.s3-tC+0.4);
+
+""" + TIMELINE[c1:]
 s = s[:a] + TIMELINE + s[b:]
 
-out_dir = os.path.join(HERE, "cut-30s")
+out_dir = os.path.join(HERE, "cut-30s" + SUF)
 os.makedirs(os.path.join(out_dir, "assets"), exist_ok=True)
 open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(s)
 open(os.path.join(out_dir, "hyperframes.json"), "w").write(
-    '{\n  "composition": "callcards-user-video-30",\n  "width": 1080,\n  "height": 1920,\n  "duration": 30.78,\n  "fps": 30\n}\n')
-print("wrote cut-30s/index.html")
+    '{\n  "composition": "callcards-user-video-30' + SUF.strip("-") + '",\n  "width": 1080,\n  "height": 1920,\n  "duration": 30.78,\n  "fps": 30\n}\n')
+print(f"wrote cut-30s{SUF}/index.html")

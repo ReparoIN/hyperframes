@@ -32,7 +32,7 @@ Lines borrowed from the messaging foundation (`cc-mark/strategy/marketing/messag
 | 0:39-0:42 | "Badge with a contact QR? Scan it." | S: the scanner reads a badge whose QR holds a vCard; the lead appears. | Badge with a contact QR? Scan it. |
 | 0:42-0:46 | "Paper forms too. One photo, every row." | S: Digitise Visitor Forms reads a printed CallCards visitor form; rows appear; Save. | Paper form? One photo. |
 | 0:46-0:50 | "Or hand them your phone, tablet or laptop with your booth form open." | MG: the landing's three devices showing the booth form, then S: a visitor types into the booth form on a tablet. | Or your booth form. |
-| 0:50-0:55 | "Every one lands in one lead list on your phone. Ready before you pack up." | S: the owner's lead list, the newest row highlighted, with Card / Badge / Paper form / Booth form tags. | One lead list. Ready before you pack up. |
+| 0:50-0:55 | "Every one lands in one lead list on your phone. Follow up the same day, while they still remember you." | S: the owner's lead list, the newest row highlighted, with Card / Badge / Paper form / Booth form tags. (Changed 2026-11-27: pays off "Every day you wait, they remember you less.") | One lead list. → Follow up the same day, while they still remember you. |
 | 0:55-1:00 | "Leads ready instantly. Make your free QR at call dot cards." | End card: the QR, then the URL shown as a website, **https://call.cards**, with "Make your free QR" above it ("free" highlighted). No separate Free chip. | **Leads ready instantly.** Make your **free** QR **https://call.cards** |
 
 Spoken words: about 150. At 150 words a minute that's about 60 s, with the 0:23 beat left as a pause.
@@ -41,7 +41,7 @@ Spoken words: about 150. At 150 words a minute that's about 60 s, with the 0:23 
 
 - **Same order as the landing page.** Someone who watches this and then taps the link sees the same story again in the same order. The page's 2-second hero ("One QR across your booth") is also the video's first line.
 - **"Around forty stalls"** is the landing page's insight. The QR Villain ads say "eight stalls like yours", which counts competitors only. Both are true. Don't use both numbers in the same ad set without saying which is which.
-- **The close is the owner's action, not ours:** "ready before you pack up", then the three words "Leads ready instantly." There's no "follow up tonight" promise in the VO.
+- **The close is the owner's action, not ours.** Updated 2026-11-27 at the founder's request: the video now pays off "Every day you wait, they remember you less" with "Follow up the same day, while they still remember you." The owner is always the one who follows up ("you"). Never "we follow up", and never show a message being sent from CallCards.
 - **"With their normal camera. No app."** True: the QR opens in the phone browser. Don't add "works offline": a first visit with no signal loads nothing.
 
 ---
@@ -53,7 +53,7 @@ Spoken words: about 150. At 150 words a minute that's about 60 s, with the 0:23 
 | 0:00-0:04 | "One QR. Across your whole booth." | MG: QR morph (card → tent card → standee → phone). | One QR across your booth. |
 | 0:04-0:11 | "Visitors scan once. No app. They get your card, your catalog and a form to leave their details." | S: scan → card → catalog → form. | Card. Catalog. Form. |
 | 0:11-0:17 | "A visitor sees around forty stalls a day. Every day you wait, they remember you less." | ST aisle, then MG "without" timeline. | Every day you wait, they remember you less. |
-| 0:17-0:25 | "Scan their business card, badge or paper form. Or use your booth form. It all lands in one list on your phone." | MG: collect panel cycling the four sources into the lead list. | One lead list. |
+| 0:17-0:25 | "Scan their business card, badge or paper form. Or use your booth form. It all lands in one list on your phone, so you can follow up the same day." | MG: collect panel cycling the four sources into the lead list. | One lead list. → Follow up the same day. |
 | 0:25-0:30 | "Leads ready instantly. Free, at call dot cards." | End card. | **Leads ready instantly.** **call.cards** · Free |
 
 ---
