@@ -197,7 +197,7 @@ em{font-style:normal;color:#1F6F62}
 <div id="stage" data-composition-id="callcards-user-video-60c" data-start="0" data-width="1080" data-height="1920" data-duration="62.2" data-fps="30" style="position:absolute;inset:0;width:1080px;height:1920px">
 
 <audio id="vo"    class="clip" data-from="s1" data-to="end" data-start="0" data-duration="62.2" data-track-index="8" src="assets/voiceover.mp3"></audio>
-<audio id="music" class="clip" data-from="s1" data-to="end" data-start="0" data-duration="62.2" data-track-index="9" src="assets/music-bed.mp3" data-volume="0.12"></audio>
+<audio id="music" class="clip" data-from="s1" data-to="end" data-start="0" data-duration="62.2" data-track-index="9" src="assets/music-bed.mp3" data-volume="0.08"></audio>
 
 <!-- ===== A0 (s1): one QR, then the whole booth ===== -->
 <div id="scA0" class="layer clip" data-from="s1" data-to="s2" data-extra="0.4" data-start="0" data-duration="4.4" data-track-index="5" style="z-index:1">
@@ -528,7 +528,7 @@ gsap.set(['#g1','#g2','#g3','#j1','#j2','#j3'],{width:0});
 gsap.set('#h-toast',{y:200,opacity:0});
 gsap.set('#i-list',{opacity:0});
 gsap.set('#j-tab',{opacity:0,scale:.85});
-gsap.set(document.getElementById('music'),{volume:0.12});
+gsap.set(document.getElementById('music'),{volume:0.08});
 
 const tl = gsap.timeline({paused:true});
 const fadeIn = (sel, t) => tl.fromTo(sel,{opacity:0},{opacity:1,duration:0.35,ease:'power2.out'},t);

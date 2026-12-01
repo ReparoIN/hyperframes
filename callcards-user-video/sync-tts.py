@@ -34,7 +34,7 @@ LAST_LEAD = 0.6
 GAP = 0.2
 TAIL = 2.0
 MUSIC_FADE = 2.5
-MUSIC_VOL = 0.12
+MUSIC_VOL = 0.08
 NPX = shutil.which("npx") or "npx"
 
 
